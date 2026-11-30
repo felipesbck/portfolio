@@ -198,18 +198,16 @@
     .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
     .tag { padding: .25rem .58rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-blue-dark); font-size: .65rem; }
 
-    .additional { background: var(--color-blue-dark); color: white; }
-    .additional .section-kicker { color: #cbdcf3; }
-    .additional-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; }
-    .additional-copy { max-width: 580px; color: rgba(255,255,255,.75); }
-    .additional-copy p { margin: 0 0 1rem; }
-    .info-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(255,255,255,.25); }
-    .info-item { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid rgba(255,255,255,.25); }
-    .info-item:nth-child(even) { padding-left: 1rem; border-left: 1px solid rgba(255,255,255,.25); }
-    .info-item span { display: block; color: rgba(255,255,255,.58); font-size: .63rem; letter-spacing: .12em; text-transform: uppercase; }
-    .info-item strong { display: block; margin-top: .25rem; font-size: .84rem; font-weight: 600; }
-    .contact-line { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; margin-top: 1.5rem; }
-    .contact-line a { color: white; font-size: .83rem; text-underline-offset: .2em; }
+    .about-me { background: var(--color-blue-dark); color: white; }
+    .about-me .section-kicker { color: #cbdcf3; }
+    .about-me .section-note { color: rgba(255,255,255,.68); }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .about-intro { max-width: 500px; color: rgba(255,255,255,.78); }
+    .about-intro p { margin: 0 0 1rem; }
+    .about-topics { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .about-topic { min-height: 140px; padding: 1.15rem; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.045); }
+    .about-topic span { display: block; color: #cbdcf3; font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .about-topic p { margin: .7rem 0 0; color: rgba(255,255,255,.78); font-size: .87rem; }
     footer { padding: 1.3rem 0; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .72rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
@@ -228,7 +226,7 @@
       .hero { padding-top: 5rem; }
       .section-heading { align-items: start; flex-direction: column; gap: .9rem; }
       .degree-banner { align-items: flex-start; flex-direction: column; }
-      .additional-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
     }
     @media (max-width: 560px) {
       .project-grid { grid-template-columns: 1fr; }
@@ -257,8 +255,7 @@
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#additional-info">Additional info</a>
-        <a class="nav-contact" href="#additional-info">Contact</a>
+        <a href="#about-me">About me</a>
       </div>
     </nav>
   </header>
@@ -415,23 +412,21 @@
       </div>
     </section>
 
-    <section class="section additional" id="additional-info">
-      <div class="wrap additional-grid">
-        <div><div class="section-kicker">More about me</div><h2>Additional Information</h2></div>
-        <div>
-          <div class="additional-copy">
-            <p>[A short personal note about your working style, international experience, or interests outside engineering.]</p>
+    <section class="section about-me" id="about-me">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">Beyond Engineering</div><h2>About Me</h2></div>
+          <p class="section-note">[A brief introduction to the person behind the engineering profile.]</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-intro">
+            <p>[Share a little about your background, what motivates you, or how you like to spend your time.]</p>
+            <p>[Add a personal detail that gives visitors a sense of your personality.]</p>
           </div>
-          <div class="info-grid">
-            <div class="info-item"><span>Technical skills</span><strong>[Methods, tools, and software]</strong></div>
-            <div class="info-item"><span>Languages</span><strong>[Languages and proficiency]</strong></div>
-            <div class="info-item"><span>Areas of interest</span><strong>[Industries or engineering fields]</strong></div>
-            <div class="info-item"><span>Availability</span><strong>[Location and availability]</strong></div>
-          </div>
-          <div class="contact-line">
-            <a href="mailto:[your-email]">[Your email]</a>
-            <a href="[LinkedIn URL]">LinkedIn ↗</a>
-            <a href="Felipe_Becker_CV.pdf" download>Download CV ↓</a>
+          <div class="about-topics">
+            <article class="about-topic"><span>Interests</span><p>[Subjects and ideas you enjoy exploring.]</p></article>
+            <article class="about-topic"><span>Hobbies</span><p>[Activities you enjoy outside work and studies.]</p></article>
+            <article class="about-topic"><span>Life beyond work</span><p>[Travel, culture, sport, or other experiences that matter to you.]</p></article>
           </div>
         </div>
       </div>
