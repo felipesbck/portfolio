@@ -3,73 +3,331 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A mechanical engineering portfolio focused on CFD, aerodynamics and numerical simulation.">
-  <meta name="theme-color" content="#f4f1ea">
-  <title>[Your Name] — Mechanical Engineer</title>
+  <meta name="description" content="Felipe Becker — Mechanical Engineer focused on numerical simulation and mechanical design.">
+  <meta name="theme-color" content="#f1f3f5">
+  <title>Felipe Becker — Mechanical Engineer</title>
   <style>
-    :root{--paper:#f4f1ea;--surface:#fffdf8;--ink:#1c2a2d;--muted:#667477;--line:#d8ddd7;--blue:#315c67;--deep:#203e47;--rust:#c86f49;--max:1120px;--serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 3rem));margin:auto}.skip{position:absolute;top:-5rem;left:1rem;background:var(--ink);color:white;padding:.7rem 1rem;z-index:10}.skip:focus{top:1rem}
-    .header{position:sticky;top:0;z-index:5;background:rgba(244,241,234,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(28,42,45,.1)}nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:2rem}.brand{text-decoration:none;font-size:.8rem;font-weight:800;letter-spacing:.12em}.navlinks{display:flex;align-items:center;gap:2rem}.navlinks a{text-decoration:none;color:var(--muted);font-size:.82rem}.navlinks a:hover{color:var(--rust)}.navlinks .contact-link{border:1px solid var(--ink);border-radius:999px;padding:.5rem .9rem;color:var(--ink)}.menu{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:.55rem .8rem;font:inherit}
-    .hero{padding:clamp(5rem,10vw,8.5rem) 0 5.8rem}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(3rem,7vw,7rem);align-items:center}.kicker{display:flex;align-items:center;gap:.7rem;color:var(--blue);font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.kicker:before{content:"";width:28px;height:1px;background:var(--rust)}h1{font:400 clamp(3.5rem,7.6vw,6.7rem)/.96 var(--serif);letter-spacing:-.065em;margin:1.1rem 0 1.4rem}h1 em{color:var(--blue);font-style:normal}.intro{max-width:560px;color:var(--muted);font-size:1.05rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}.btn{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;border-radius:999px;padding:.78rem 1.05rem;font-size:.82rem;font-weight:750;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--deep);color:white}.primary:hover{background:var(--ink)}.secondary{border:1px solid var(--line)}.secondary:hover{background:var(--surface)}
-    .visual{position:relative;min-height:410px;border-radius:48% 48% 43% 43%;background:var(--deep);overflow:hidden;display:grid;place-items:center}.visual:before,.visual:after{content:"";position:absolute;border:1px solid rgba(246,239,224,.22);border-radius:50%;transform:rotate(-22deg)}.visual:before{width:145%;height:58%}.visual:after{width:140%;height:76%}.visual svg{position:absolute;width:100%;height:100%}.visual path{fill:none;stroke:rgba(246,239,224,.65);stroke-width:1;stroke-dasharray:4 8}.orb{display:grid;place-items:center;width:min(58%,230px);aspect-ratio:1;border:1px solid rgba(246,239,224,.5);border-radius:50%;background:radial-gradient(circle,rgba(200,111,73,.42),rgba(32,62,71,.15) 70%);color:#f5eee1;text-align:center;font:1.4rem/1.2 var(--serif)}.visual-label{position:absolute;color:rgba(255,255,255,.65);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}.visual-label.one{top:14%;left:11%}.visual-label.two{right:8%;bottom:15%}
-    .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.4rem;border-block:1px solid var(--line)}.fact{padding:1.2rem 1rem 1.2rem 0}.fact+.fact{border-left:1px solid var(--line);padding-left:1.2rem}.fact strong{display:block;font:1.15rem var(--serif)}.fact span{color:var(--muted);font-size:.72rem}
-    section{scroll-margin-top:85px}.section{padding:clamp(4.8rem,9vw,7.5rem) 0}.projects{background:var(--surface)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.4rem}.section-label{color:var(--rust);font-size:.68rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h2{font:400 clamp(2.5rem,5vw,4rem)/1 var(--serif);letter-spacing:-.05em;margin:.45rem 0 0}.section-note{max-width:390px;color:var(--muted);font-size:.88rem;margin:0}.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.project{min-height:300px;padding:clamp(1.4rem,3vw,2.1rem);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,box-shadow .2s}.project:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(28,42,45,.07)}.project-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.66rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}.project-meta b{color:var(--rust);font:1rem var(--serif)}.project h3{font:400 clamp(1.7rem,2.5vw,2.35rem)/1.08 var(--serif);letter-spacing:-.03em;margin:2.4rem 0 .65rem}.project p{max-width:480px;color:var(--muted);font-size:.86rem;margin:0}.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem}.tag{border:1px solid var(--line);border-radius:999px;padding:.27rem .6rem;color:var(--blue);font-size:.65rem}
-    .experience-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:5rem}.aside-note{max-width:310px;color:var(--muted)}.timeline{border-top:1px solid var(--line)}.entry{display:grid;grid-template-columns:120px 1fr;gap:1.5rem;padding:1.45rem 0;border-bottom:1px solid var(--line)}.date{color:var(--rust);font-weight:750;font-size:.72rem}.entry h3{font-size:.95rem;margin:0}.place{font-size:.77rem;color:var(--muted);margin:.2rem 0 .55rem}.entry p{font-size:.84rem;color:var(--muted);margin:0}
-    .about{background:var(--deep);color:var(--paper)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}.about .section-label{color:#e39a72}.about-copy{max-width:580px;color:rgba(244,241,234,.73)}.about-copy p{margin:0 0 1rem}.skills{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(244,241,234,.24)}.skill{padding:1rem 1rem 1rem 0;border-bottom:1px solid rgba(244,241,234,.24)}.skill:nth-child(even){padding-left:1rem;border-left:1px solid rgba(244,241,234,.24)}.skill span{display:block;color:rgba(244,241,234,.55);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}.skill strong{font-size:.82rem}
-    .contact{text-align:center}.contact h2{max-width:700px;margin:.5rem auto 1rem}.contact p{max-width:480px;margin:auto;color:var(--muted)}.contact .actions{justify-content:center}footer{border-top:1px solid var(--line);padding:1.4rem 0;color:var(--muted);font-size:.7rem}.footer-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-    @media(max-width:760px){.wrap{width:min(var(--max),calc(100% - 2rem))}nav{height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:1rem;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:.75rem .4rem}.navlinks .contact-link{text-align:center;margin-top:.3rem}.hero-grid,.experience-grid,.about-grid{grid-template-columns:1fr;gap:2.5rem}.hero{padding-top:4.4rem}.visual{min-height:320px;max-width:470px;width:100%;margin:auto}.section-head{align-items:start;flex-direction:column;gap:1rem}.project-grid{grid-template-columns:1fr}.project{min-height:270px}.aside-note{max-width:520px}}
-    @media(max-width:480px){.facts{grid-template-columns:1fr}.fact{padding:.8rem 0}.fact+.fact{border-left:0;border-top:1px solid var(--line);padding-left:0}.entry{grid-template-columns:1fr;gap:.4rem}.skills{grid-template-columns:1fr}.skill:nth-child(even){padding-left:0;border-left:0}.footer-inner{flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    /* Change this palette block to update the site's colors. */
+    :root {
+      --color-background: #f1f3f5;
+      --color-surface: #ffffff;
+      --color-text: #202a35;
+      --color-muted: #657386;
+      --color-border: #d7dde5;
+      --color-blue: #315f9b;
+      --color-blue-dark: #203f69;
+      --content-width: 1080px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--content-width), calc(100% - 3rem)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; top: -5rem; left: 1rem; z-index: 10;
+      padding: .7rem 1rem; background: var(--color-text); color: white;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(241, 243, 245, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 2rem;
+    }
+    .brand {
+      color: var(--color-text); text-decoration: none;
+      font-size: .9rem; font-weight: 800; letter-spacing: .04em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.8rem; }
+    .nav-links a {
+      color: var(--color-muted); text-decoration: none; font-size: .82rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--color-blue); }
+    .nav-links .nav-contact {
+      padding: .52rem .95rem; border: 1px solid var(--color-border);
+      border-radius: 999px; color: var(--color-text);
+    }
+    .menu-toggle {
+      display: none; border: 1px solid var(--color-border);
+      border-radius: 999px; background: transparent; color: var(--color-text);
+      padding: .5rem .8rem; font: inherit; cursor: pointer;
+    }
+
+    .hero { padding: clamp(6rem, 13vw, 10rem) 0 clamp(5rem, 10vw, 8rem); }
+    .hero-inner { max-width: 850px; }
+    .eyebrow {
+      display: flex; align-items: center; gap: .7rem;
+      color: var(--color-blue); font-size: .72rem; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 30px; height: 2px; background: var(--color-blue); }
+    h1 {
+      margin: 1.3rem 0 .8rem;
+      font: 400 clamp(3.8rem, 9vw, 7.6rem)/.98 var(--font-serif);
+      letter-spacing: -.065em;
+    }
+    .role {
+      margin: 0; color: var(--color-blue-dark);
+      font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 650;
+      letter-spacing: -.02em;
+    }
+    .hero-copy { max-width: 620px; margin: 1.4rem 0 0; color: var(--color-muted); font-size: 1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .button {
+      display: inline-flex; align-items: center; gap: .55rem;
+      padding: .76rem 1.05rem; border-radius: 999px; text-decoration: none;
+      font-size: .82rem; font-weight: 750; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--color-blue-dark); color: white; }
+    .button-primary:hover { background: var(--color-text); }
+    .button-secondary { border: 1px solid var(--color-border); color: var(--color-text); }
+    .button-secondary:hover { background: var(--color-surface); }
+
+    section { scroll-margin-top: 88px; }
+    .section { padding: clamp(4.5rem, 9vw, 7rem) 0; }
+    .section-white { background: var(--color-surface); }
+    .section-heading {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 2rem; margin-bottom: 2.3rem;
+    }
+    .section-kicker {
+      color: var(--color-blue); font-size: .68rem; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    h2 {
+      margin: .4rem 0 0; font: 400 clamp(2.5rem, 5vw, 4rem)/1 var(--font-serif);
+      letter-spacing: -.05em;
+    }
+    .section-note { max-width: 390px; margin: 0; color: var(--color-muted); font-size: .88rem; }
+
+    .education-list, .experience-list { border-top: 1px solid var(--color-border); }
+    .education-item, .experience-item {
+      display: grid; grid-template-columns: 150px 1fr; gap: 2rem;
+      padding: 1.45rem 0; border-bottom: 1px solid var(--color-border);
+    }
+    .item-date { color: var(--color-blue); font-size: .75rem; font-weight: 750; }
+    .item-content h3 { margin: 0; font-size: 1rem; font-weight: 750; }
+    .item-subtitle { margin: .18rem 0 .55rem; color: var(--color-muted); font-size: .8rem; }
+    .item-content p { max-width: 700px; margin: 0; color: var(--color-muted); font-size: .87rem; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .project-card {
+      min-height: 265px; display: flex; flex-direction: column;
+      justify-content: space-between; padding: clamp(1.4rem, 3vw, 2rem);
+      border: 1px solid var(--color-border); background: var(--color-surface);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(32,42,53,.07); }
+    .project-meta {
+      display: flex; justify-content: space-between; gap: 1rem;
+      color: var(--color-muted); font-size: .68rem; font-weight: 750;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .project-number { color: var(--color-blue); font-family: var(--font-serif); font-size: 1rem; }
+    .project-card h3 {
+      margin: 2rem 0 .55rem; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 var(--font-serif);
+      letter-spacing: -.03em;
+    }
+    .project-card p { margin: 0; color: var(--color-muted); font-size: .86rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+    .tag { padding: .25rem .58rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-blue-dark); font-size: .65rem; }
+
+    .additional { background: var(--color-blue-dark); color: white; }
+    .additional .section-kicker { color: #cbdcf3; }
+    .additional-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; }
+    .additional-copy { max-width: 580px; color: rgba(255,255,255,.75); }
+    .additional-copy p { margin: 0 0 1rem; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(255,255,255,.25); }
+    .info-item { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid rgba(255,255,255,.25); }
+    .info-item:nth-child(even) { padding-left: 1rem; border-left: 1px solid rgba(255,255,255,.25); }
+    .info-item span { display: block; color: rgba(255,255,255,.58); font-size: .63rem; letter-spacing: .12em; text-transform: uppercase; }
+    .info-item strong { display: block; margin-top: .25rem; font-size: .84rem; font-weight: 600; }
+    .contact-line { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; margin-top: 1.5rem; }
+    .contact-line a { color: white; font-size: .83rem; text-underline-offset: .2em; }
+    footer { padding: 1.3rem 0; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .72rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--content-width), calc(100% - 2rem)); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 0; right: 0;
+        padding: 1rem; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--color-background); border-bottom: 1px solid var(--color-border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: .75rem .4rem; }
+      .nav-links .nav-contact { margin-top: .3rem; text-align: center; }
+      .hero { padding-top: 5rem; }
+      .section-heading { align-items: start; flex-direction: column; gap: .9rem; }
+      .additional-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 560px) {
+      .project-grid { grid-template-columns: 1fr; }
+      .education-item, .experience-item { grid-template-columns: 1fr; gap: .35rem; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-item:nth-child(even) { padding-left: 0; border-left: 0; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header"><nav class="wrap" aria-label="Main navigation">
-    <a class="brand" href="#top">[Your Initials]</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
-    <div class="navlinks" id="navlinks"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a class="contact-link" href="#contact">Get in touch ↗</a></div>
-  </nav></header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Felipe Becker</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#additional-info">Additional info</a>
+        <a class="nav-contact" href="#additional-info">Contact</a>
+      </div>
+    </nav>
+  </header>
+
   <main id="main">
-    <section class="hero" id="top"><div class="wrap hero-grid">
-      <div><div class="kicker">Mechanical Engineering · CFD · Aerodynamics</div>
-        <h1>Understanding flow.<br><em>Improving design.</em></h1>
-        <p class="intro">[A short introduction to your engineering background, technical focus, and the kinds of problems you enjoy solving.]</p>
-        <div class="actions"><a class="btn primary" href="#projects">Explore selected work ↓</a><a class="btn secondary" href="#contact">Contact</a></div>
-        <div class="facts"><div class="fact"><strong>[Education]</strong><span>Academic background</span></div><div class="fact"><strong>[Engineering focus]</strong><span>Areas of interest</span></div><div class="fact"><strong>[Languages]</strong><span>International outlook</span></div></div>
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">Mechanical Engineering Portfolio</div>
+        <h1>Felipe Becker</h1>
+        <p class="role">Mechanical Engineer — Numerical Simulation &amp; Mechanical Design</p>
+        <p class="hero-copy">[A short introduction to your engineering background, areas of expertise, and the kind of work you are looking for.]</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#additional-info">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="visual" role="img" aria-label="Abstract flow visualization"><span class="visual-label one">Numerical simulation</span><svg viewBox="0 0 500 500" aria-hidden="true"><path d="M-40 155 C80 75 160 245 278 165 S420 105 540 175"/><path d="M-40 190 C80 110 160 280 278 200 S420 140 540 210"/><path d="M-40 225 C80 145 160 315 278 235 S420 175 540 245"/><path d="M-40 260 C80 180 160 350 278 270 S420 210 540 280"/><path d="M-40 295 C80 215 160 385 278 305 S420 245 540 315"/><path d="M-40 330 C80 250 160 420 278 340 S420 280 540 350"/></svg><div class="orb">Flow<br>in motion</div><span class="visual-label two">Design · Analysis · Insight</span></div>
-    </div></section>
-    <section class="section projects" id="projects"><div class="wrap">
-      <div class="section-head"><div><div class="section-label">Selected work</div><h2>Projects</h2></div><p class="section-note">A selection of engineering work. Each project can explain the question, the approach, and what the analysis revealed.</p></div>
-      <div class="project-grid">
-        <article class="project"><div class="project-meta"><span>Aerodynamics · CFD</span><b>01</b></div><div><h3>[Project title]</h3><p>[Describe the engineering challenge and your contribution in one or two sentences.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Tool]</span><span class="tag">[Application]</span></div></div></article>
-        <article class="project"><div class="project-meta"><span>Thermal fluids · CHT</span><b>02</b></div><div><h3>[Project title]</h3><p>[Explain the system studied, your approach, and the main finding.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Tool]</span><span class="tag">[Application]</span></div></div></article>
-        <article class="project"><div class="project-meta"><span>Research · Flow modeling</span><b>03</b></div><div><h3>[Project title]</h3><p>[A brief description of a research or academic project and the question it addressed.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Tool]</span><span class="tag">[Application]</span></div></div></article>
-        <article class="project"><div class="project-meta"><span>Mechanical design · FEA</span><b>04</b></div><div><h3>[Project title]</h3><p>[A concise description of a design, simulation, or team project beyond CFD.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Tool]</span><span class="tag">[Application]</span></div></div></article>
+    </section>
+
+    <section class="section section-white" id="education">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">Academic background</div><h2>Education</h2></div>
+          <p class="section-note">[A brief line about your studies, specializations, or international academic path.]</p>
+        </div>
+        <div class="education-list">
+          <article class="education-item">
+            <div class="item-date">[Years]</div>
+            <div class="item-content"><h3>[Degree or programme]</h3><div class="item-subtitle">[University] · [City, Country]</div><p>[A short description of the degree, focus area, or relevant academic work.]</p></div>
+          </article>
+          <article class="education-item">
+            <div class="item-date">[Years]</div>
+            <div class="item-content"><h3>[Degree or exchange programme]</h3><div class="item-subtitle">[University] · [City, Country]</div><p>[A short description of your studies, specialization, or academic experience.]</p></div>
+          </article>
+        </div>
       </div>
-    </div></section>
-    <section class="section" id="experience"><div class="wrap experience-grid">
-      <div><div class="section-label">Where I have worked</div><h2>Experience</h2><p class="aside-note">[A short transition connecting your studies, research, and engineering experience.]</p></div>
-      <div class="timeline">
-        <article class="entry"><div class="date">[Dates]</div><div><h3>[Role] · [Organization]</h3><div class="place">[City, Country]</div><p>[Two short lines about your responsibilities, tools, and contribution.]</p></div></article>
-        <article class="entry"><div class="date">[Dates]</div><div><h3>[Role] · [Organization]</h3><div class="place">[City, Country]</div><p>[A concise summary of the project context and what you delivered or learned.]</p></div></article>
-        <article class="entry"><div class="date">[Dates]</div><div><h3>[Role or team] · [Organization]</h3><div class="place">[City, Country]</div><p>[A short description of another relevant experience.]</p></div></article>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">Professional experience</div><h2>Experience</h2></div>
+          <p class="section-note">[A short transition connecting your research, internships, and engineering work.]</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item">
+            <div class="item-date">[Dates]</div>
+            <div class="item-content"><h3>[Role] · [Organization]</h3><div class="item-subtitle">[City, Country]</div><p>[Summarize your responsibilities, methods or tools, and contribution.]</p></div>
+          </article>
+          <article class="experience-item">
+            <div class="item-date">[Dates]</div>
+            <div class="item-content"><h3>[Role] · [Organization]</h3><div class="item-subtitle">[City, Country]</div><p>[Summarize the project context and the skills or results you developed.]</p></div>
+          </article>
+          <article class="experience-item">
+            <div class="item-date">[Dates]</div>
+            <div class="item-content"><h3>[Role or team] · [Organization]</h3><div class="item-subtitle">[City, Country]</div><p>[Add another relevant engineering, research, or team experience.]</p></div>
+          </article>
+        </div>
       </div>
-    </div></section>
-    <section class="section about" id="about"><div class="wrap about-grid">
-      <div><div class="section-label">A little more context</div><h2>About</h2></div>
-      <div><div class="about-copy"><p>[Introduce what shaped your path as an engineer and what kind of work motivates you.]</p><p>[Optional paragraph about international experience, collaboration, or interests outside engineering.]</p></div>
-        <div class="skills"><div class="skill"><span>Methods</span><strong>[CFD methods]</strong></div><div class="skill"><span>Simulation</span><strong>[Main software]</strong></div><div class="skill"><span>Engineering</span><strong>[Additional skills]</strong></div><div class="skill"><span>Languages</span><strong>[Languages]</strong></div></div>
+    </section>
+
+    <section class="section section-white" id="projects">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">Engineering work</div><h2>Projects</h2></div>
+          <p class="section-note">[A brief introduction to the technical projects featured below.]</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-meta"><span>[Project area]</span><span class="project-number">01</span></div>
+            <div><h3>[Project title]</h3><p>[Describe the engineering question, your approach, and the main outcome.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Software]</span></div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span>[Project area]</span><span class="project-number">02</span></div>
+            <div><h3>[Project title]</h3><p>[Describe the system studied and the part you contributed to the work.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Software]</span></div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span>[Project area]</span><span class="project-number">03</span></div>
+            <div><h3>[Project title]</h3><p>[Briefly explain the challenge, analysis, and what you learned from it.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Software]</span></div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span>[Project area]</span><span class="project-number">04</span></div>
+            <div><h3>[Project title]</h3><p>[Use this space for another simulation, design, or multidisciplinary project.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Software]</span></div></div>
+          </article>
+        </div>
       </div>
-    </div></section>
-    <section class="section contact" id="contact"><div class="wrap"><div class="section-label">Start a conversation</div><h2>Have an engineering challenge in mind?</h2><p>[A friendly invitation to discuss opportunities, collaboration, or a project.]</p><div class="actions"><a class="btn primary" href="mailto:[your-email]">Email me ↗</a><a class="btn secondary" href="[LinkedIn URL]">LinkedIn</a></div></div></section>
+    </section>
+
+    <section class="section additional" id="additional-info">
+      <div class="wrap additional-grid">
+        <div><div class="section-kicker">More about me</div><h2>Additional Information</h2></div>
+        <div>
+          <div class="additional-copy">
+            <p>[A short personal note about your working style, international experience, or interests outside engineering.]</p>
+          </div>
+          <div class="info-grid">
+            <div class="info-item"><span>Technical skills</span><strong>[Methods, tools, and software]</strong></div>
+            <div class="info-item"><span>Languages</span><strong>[Languages and proficiency]</strong></div>
+            <div class="info-item"><span>Areas of interest</span><strong>[Industries or engineering fields]</strong></div>
+            <div class="info-item"><span>Availability</span><strong>[Location and availability]</strong></div>
+          </div>
+          <div class="contact-line">
+            <a href="mailto:[your-email]">[Your email]</a>
+            <a href="[LinkedIn URL]">LinkedIn ↗</a>
+            <a href="[CV URL]">Download CV ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> [Your Name]</span><span>Built with curiosity and engineering care.</span></div></footer>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Felipe Becker</span><span>Mechanical Engineering Portfolio</span></div></footer>
   <script>
-    const menuButton=document.querySelector(".menu"), navLinks=document.querySelector(".navlinks");
-    menuButton.addEventListener("click",()=>{const open=menuButton.getAttribute("aria-expanded")==="true";menuButton.setAttribute("aria-expanded",String(!open));navLinks.classList.toggle("open",!open)});
-    navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{menuButton.setAttribute("aria-expanded","false");navLinks.classList.remove("open")}));
-    document.querySelector("#year").textContent=new Date().getFullYear();
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("open", !isOpen);
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      menuButton.setAttribute("aria-expanded", "false");
+      navLinks.classList.remove("open");
+    }));
+    document.querySelector("#year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
