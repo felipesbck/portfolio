@@ -160,6 +160,16 @@
     .degree-countries .country-connector { color: var(--color-blue); font-size: 1.1rem; font-weight: 800; }
     .education-timeline { position: relative; padding-left: .15rem; }
     .education-timeline::before { content: ""; position: absolute; left: 13px; top: 12px; bottom: 38px; width: 2px; background: var(--color-border); }
+    .experience-timeline { position: relative; padding-left: .15rem; }
+    .experience-timeline::before { content: ""; position: absolute; left: 13px; top: 12px; bottom: 12px; width: 2px; background: var(--color-border); }
+    .experience-entry { position: relative; padding: 0 0 1.7rem 40px; }
+    .experience-entry:last-child { padding-bottom: 0; }
+    .experience-date { margin-bottom: .35rem; color: var(--color-blue); font-size: .85rem; font-weight: 750; }
+    .experience-heading { display: flex; align-items: center; gap: 1rem; min-height: 42px; }
+    .experience-logo { display: block; flex: 0 0 auto; width: 140px; max-height: 42px; object-fit: contain; object-position: left center; }
+    .experience-logo--alten { width: 72px; }
+    .experience-logo--formula { width: 56px; }
+    .experience-heading h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
     .education-entry { position: relative; padding: 0 0 2.2rem 40px; }
     .timeline-dot { position: absolute; z-index: 1; left: 2px; top: 4px; width: 22px; height: 22px; border: 3px solid var(--color-surface); border-radius: 50%; background: var(--color-background); box-shadow: 0 0 0 2px var(--color-blue); }
     .education-date { margin-bottom: .35rem; color: var(--color-blue); font-size: .78rem; font-weight: 750; }
@@ -230,10 +240,12 @@
     }
     @media (max-width: 560px) {
       .project-grid { grid-template-columns: 1fr; }
-      .education-entry { padding-left: 34px; }
-      .education-heading { align-items: flex-start; gap: .7rem; }
-      .education-logo { width: 112px; max-height: 36px; }
-      .education-heading h3 { font-size: .97rem; }
+      .education-entry, .experience-entry { padding-left: 34px; }
+      .education-heading, .experience-heading { align-items: flex-start; gap: .7rem; }
+      .education-logo, .experience-logo { width: 112px; max-height: 36px; }
+      .experience-logo--alten { width: 64px; max-height: 36px; }
+      .experience-logo--formula { width: 48px; max-height: 36px; }
+      .education-heading h3, .experience-heading h3 { font-size: .97rem; }
       .previous-education { grid-template-columns: 1fr; gap: .3rem; padding-left: 34px; }
       .education-item, .experience-item { grid-template-columns: 1fr; gap: .35rem; }
       .info-grid { grid-template-columns: 1fr; }
@@ -366,20 +378,51 @@
       <div class="wrap">
         <div class="section-heading">
           <div><div class="section-kicker">Professional experience</div><h2>Experience</h2></div>
-          <p class="section-note">[A short transition connecting your research, internships, and engineering work.]</p>
         </div>
-        <div class="experience-list">
-          <article class="experience-item">
-            <div class="item-date">[Dates]</div>
-            <div class="item-content"><h3>[Role] · [Organization]</h3><div class="item-subtitle">[City, Country]</div><p>[Summarize your responsibilities, methods or tools, and contribution.]</p></div>
+        <div class="experience-timeline">
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2026</div>
+            <div class="experience-heading">
+              <img class="experience-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9X8HLtAfPb_5yK6EIXlhHwtD4D_0vTPm5xjJg88Q&amp;s" alt="LMFA logo" loading="lazy">
+              <h3>Progressive Obstacle Representation in Urban Atmospheric Flow Simulation · LMFA — INSA Lyon</h3>
+            </div>
           </article>
-          <article class="experience-item">
-            <div class="item-date">[Dates]</div>
-            <div class="item-content"><h3>[Role] · [Organization]</h3><div class="item-subtitle">[City, Country]</div><p>[Summarize the project context and the skills or results you developed.]</p></div>
+
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">August 2025 – January 2026</div>
+            <div class="experience-heading">
+              <img class="experience-logo experience-logo--alten" src="https://www.opentext.com/assets/images/resources/customer-success/alten-logo-416x274.png" alt="ALTEN logo" loading="lazy">
+              <h3>CFD Engineering Intern · ALTEN SO</h3>
+            </div>
           </article>
-          <article class="experience-item">
-            <div class="item-date">[Dates]</div>
-            <div class="item-content"><h3>[Role or team] · [Organization]</h3><div class="item-subtitle">[City, Country]</div><p>[Add another relevant engineering, research, or team experience.]</p></div>
+
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">March 2024 – July 2024</div>
+            <div class="experience-heading">
+              <img class="experience-logo" src="https://www.utfpr.edu.br/icones/cabecalho/logo-utfpr/@@images/image-1024-7e52a971b4bf99a543aedf43530f5414.png" alt="UTFPR logo" loading="lazy">
+              <h3>Fluid Mechanics Teaching Assistant · UTFPR</h3>
+            </div>
+          </article>
+
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">July 2023 – August 2024</div>
+            <div class="experience-heading">
+              <img class="experience-logo" src="https://nuem.ct.utfpr.edu.br/wp-content/uploads/2020/10/Marca-horizontal_texto-em-ingles.png" alt="NUEM logo" loading="lazy">
+              <h3>Undergraduate Research Assistant · NUEM</h3>
+            </div>
+          </article>
+
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2022 – 2024</div>
+            <div class="experience-heading">
+              <img class="experience-logo experience-logo--formula" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzyxHnl4PG48f6gaXA5WC48bgawwXD3lw0nDSoL4QL6I4D1UuPCWZRQD4&amp;s=10" alt="Formula UTFPR logo" loading="lazy">
+              <h3>Formula Student · Formula UTFPR</h3>
+            </div>
           </article>
         </div>
       </div>
