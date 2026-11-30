@@ -156,7 +156,7 @@
     .degree-banner h3 { margin: .15rem 0 0; font: 400 1.65rem/1.1 var(--font-serif); }
     .degree-countries { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
     .degree-countries .country-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-text); font-size: .8rem; font-weight: 700; }
-    .degree-countries .country-flag { font-size: 1.35rem; line-height: 1; }
+    .degree-countries .country-flag { display: block; width: 26px; height: 19px; object-fit: cover; border: 1px solid var(--color-border); border-radius: 3px; }
     .degree-countries .country-connector { color: var(--color-blue); font-size: 1.1rem; font-weight: 800; }
     .education-timeline { position: relative; padding-left: .15rem; }
     .education-timeline::before { content: ""; position: absolute; left: 13px; top: 12px; bottom: 38px; width: 2px; background: var(--color-border); }
@@ -299,9 +299,9 @@
             <h3>Mechanical Engineering · Double Degree</h3>
           </div>
           <div class="degree-countries" aria-label="Double degree in Brazil and France">
-            <span class="country-chip"><span class="country-flag" aria-hidden="true">🇧🇷</span> Brazil</span>
+            <span class="country-chip"><img class="country-flag" src="https://flagcdn.com/w40/br.png" alt="" aria-hidden="true" loading="lazy"> Brazil</span>
             <span class="country-connector" aria-hidden="true">↔</span>
-            <span class="country-chip"><span class="country-flag" aria-hidden="true">🇫🇷</span> France</span>
+            <span class="country-chip"><img class="country-flag" src="https://flagcdn.com/w40/fr.png" alt="" aria-hidden="true" loading="lazy"> France</span>
           </div>
         </div>
 
