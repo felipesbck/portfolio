@@ -138,29 +138,22 @@
     .degree-countries { display: flex; flex-wrap: wrap; gap: .55rem; }
     .degree-countries span { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .7rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-text); font-size: .74rem; font-weight: 650; }
     .education-timeline { position: relative; padding-left: .15rem; }
-    .education-timeline::before { content: ""; position: absolute; left: 13px; top: 13px; bottom: 42px; width: 2px; background: var(--color-border); }
-    .education-entry { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 1.2rem; padding-bottom: 1.5rem; }
-    .timeline-dot { position: relative; z-index: 1; width: 12px; height: 12px; margin: .35rem 0 0 8px; border-radius: 50%; background: var(--color-blue); box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 5px var(--color-blue); }
-    .education-card { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.35rem 1.5rem; border: 1px solid var(--color-border); background: var(--color-surface); }
-    .education-main { min-width: 0; }
-    .education-date { color: var(--color-blue); font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
-    .education-card h3 { margin: .3rem 0 .15rem; font-size: 1rem; line-height: 1.35; }
-    .education-detail { margin: 0; color: var(--color-muted); font-size: .8rem; }
-    .education-description { margin: .65rem 0 0; color: var(--color-muted); font-size: .84rem; }
-    .education-logo { flex: 0 0 138px; min-height: 62px; display: grid; place-items: center; padding: .65rem; border: 1px solid var(--color-border); border-radius: 6px; background: #fff; }
-    .education-logo img { display: block; max-width: 100%; max-height: 42px; object-fit: contain; }
-    .previous-education {
-      display: grid; grid-template-columns: 28px 1fr; gap: 1.2rem;
-      margin: .2rem 0 0; padding: 1.15rem 0 0 1.35rem;
-      border-top: 1px solid var(--color-border);
-    }
-    .previous-marker {
-      width: 8px; height: 8px; margin: .45rem 0 0 .35rem;
-      border-radius: 50%; background: var(--color-muted);
-    }
-    .previous-education h3 { margin: .25rem 0; font-size: .95rem; }
-    .previous-education p { margin: 0; color: var(--color-muted); font-size: .82rem; }
+    .education-timeline::before { content: ""; position: absolute; left: 13px; top: 12px; bottom: 38px; width: 2px; background: var(--color-border); }
+    .education-entry { position: relative; padding: 0 0 2.2rem 40px; }
+    .timeline-dot { position: absolute; z-index: 1; left: 2px; top: 4px; width: 22px; height: 22px; border: 3px solid var(--color-surface); border-radius: 50%; background: var(--color-background); box-shadow: 0 0 0 2px var(--color-blue); }
+    .education-date { margin-bottom: .35rem; color: var(--color-blue); font-size: .78rem; font-weight: 750; }
+    .education-heading { display: flex; align-items: center; gap: 1rem; min-height: 42px; }
+    .education-logo { display: block; flex: 0 0 auto; width: 140px; max-height: 42px; object-fit: contain; object-position: left center; }
+    .education-heading h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+    .education-detail { margin: .25rem 0 .6rem; color: var(--color-muted); font-size: .84rem; }
+    .education-points { margin: .4rem 0 0; padding-left: 1.45rem; }
+    .education-points li { margin: .4rem 0; padding-left: .1rem; }
+    .education-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+    .education-tags span { padding: .28rem .65rem; border-radius: 6px; background: #e9eef5; color: var(--color-blue-dark); font-size: .72rem; }
+    .previous-education { display: grid; grid-template-columns: 40px 1fr; gap: 0; margin: .2rem 0 0; padding: 1.2rem 0 0 40px; border-top: 1px solid var(--color-border); }
     .previous-label { color: var(--color-muted); font-size: .64rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .previous-education h3 { margin: .2rem 0; font-size: .96rem; }
+    .previous-education p { margin: 0; color: var(--color-muted); font-size: .82rem; }
     .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     .project-card {
       min-height: 265px; display: flex; flex-direction: column;
@@ -251,7 +244,6 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap hero-inner">
-        /* <div class="eyebrow">Mechanical Engineering Portfolio</div> */
         <h1>Felipe Becker</h1>
         <p class="role">Mechanical Engineer — Numerical Simulation &amp; Mechanical Design</p>
         <p class="hero-copy">[A short introduction to your engineering background, areas of expertise, and the kind of work you are looking for.]</p>
@@ -283,54 +275,53 @@
         <div class="education-timeline">
           <article class="education-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="education-card">
-              <div class="education-main">
-                <div class="education-date">September 2021 – July 2022</div>
-                <h3>Premier Cycle INSA Lyon</h3>
-                <p class="education-detail">Filière AMERINSA · Lyon, France</p>
-                <p class="education-description">[A brief description of this academic stage.]</p>
-              </div>
-              <div class="education-logo">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Logo_INSA_Lyon_%282014%29.svg?utm_campaign=index&amp;utm_content=original&amp;utm_source=commons.wikimedia.org" alt="INSA Lyon logo" loading="lazy">
-              </div>
+            <div class="education-date">September 2021 – July 2022</div>
+            <div class="education-heading">
+              <img class="education-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Logo_INSA_Lyon_%282014%29.svg?utm_campaign=index&amp;utm_content=original&amp;utm_source=commons.wikimedia.org" alt="INSA Lyon logo" loading="lazy">
+              <h3>Premier Cycle INSA Lyon</h3>
             </div>
+            <p class="education-detail">Lyon, France</p>
+            <ul class="education-points">
+              <li>Filière <strong>AMERINSA</strong> · [Brief description of the programme or academic focus.]</li>
+              <li>[Relevant coursework, project, or experience from this period.]</li>
+            </ul>
+            <div class="education-tags"><span>Preparatory cycle</span><span>International track</span></div>
           </article>
 
           <article class="education-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="education-card">
-              <div class="education-main">
-                <div class="education-date">August 2022 – July 2024</div>
-                <h3>Mechanical Engineering · UTFPR Curitiba</h3>
-                <p class="education-detail">Curitiba, Brazil</p>
-                <p class="education-description">[A brief description of your studies or focus during this period.]</p>
-              </div>
-              <div class="education-logo">
-                <img src="https://www.utfpr.edu.br/comunicacao/design/marca-da-utfpr/utfpr-id-visual-horizontal-colorida.png/@@download/file" alt="UTFPR logo" loading="lazy">
-              </div>
+            <div class="education-date">August 2022 – July 2024</div>
+            <div class="education-heading">
+              <img class="education-logo" src="https://www.utfpr.edu.br/comunicacao/design/marca-da-utfpr/utfpr-id-visual-horizontal-colorida.png/@@download/file" alt="UTFPR logo" loading="lazy">
+              <h3>Mechanical Engineering · UTFPR Curitiba</h3>
             </div>
+            <p class="education-detail">Curitiba, Brazil</p>
+            <ul class="education-points">
+              <li>[Relevant coursework, project, or academic focus from this period.]</li>
+              <li>[Another detail that helps explain this stage of your double degree.]</li>
+            </ul>
+            <div class="education-tags"><span>Mechanical Engineering</span><span>Brazil</span></div>
           </article>
 
           <article class="education-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="education-card">
-              <div class="education-main">
-                <div class="education-date">September 2024 – July 2026</div>
-                <h3>Mechanical Engineering Department · INSA Lyon</h3>
-                <p class="education-detail">Lyon, France</p>
-                <p class="education-description">[A brief description of your specialization or final-year work.]</p>
-              </div>
-              <div class="education-logo">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Logo_INSA_Lyon_%282014%29.svg?utm_campaign=index&amp;utm_content=original&amp;utm_source=commons.wikimedia.org" alt="INSA Lyon logo" loading="lazy">
-              </div>
+            <div class="education-date">September 2024 – July 2026</div>
+            <div class="education-heading">
+              <img class="education-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Logo_INSA_Lyon_%282014%29.svg?utm_campaign=index&amp;utm_content=original&amp;utm_source=commons.wikimedia.org" alt="INSA Lyon logo" loading="lazy">
+              <h3>Mechanical Engineering Department · INSA Lyon</h3>
             </div>
+            <p class="education-detail">Lyon, France</p>
+            <ul class="education-points">
+              <li>[Specialization, coursework, or final-year project.]</li>
+              <li>[A second academic detail or outcome to highlight.]</li>
+            </ul>
+            <div class="education-tags"><span>Mechanical Engineering</span><span>France</span><span>Double degree</span></div>
           </article>
         </div>
 
         <div class="previous-education">
-          <span class="previous-marker" aria-hidden="true"></span>
+          <div class="education-date">[Years]</div>
           <div>
-            <div class="education-date">[Years]</div>
             <div class="previous-label">Earlier education</div>
             <h3>High School · Marista Paranaense</h3>
             <p>[A brief description of your high school education or activities.]</p>
