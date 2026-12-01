@@ -207,6 +207,23 @@
     .education-detail { margin: .25rem 0 .6rem; color: var(--color-muted); font-size: .84rem; }
     .education-points { margin: .4rem 0 0; padding-left: 1.45rem; }
     .education-points li { margin: .4rem 0; padding-left: .1rem; }
+    .education-specialization { margin: .25rem 0 .8rem; color: var(--color-muted); font-size: .9rem; }
+    .education-specialization strong { color: var(--color-text); }
+    .education-specialization span { color: var(--color-muted); }
+    .education-coursework { margin: .7rem 0 0; }
+    .education-coursework h4 {
+      margin: 0 0 .45rem; color: var(--color-muted); font-size: .76rem;
+      font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .education-course-tags {
+      display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none;
+    }
+    .education-course-tags li {
+      padding: .25rem .6rem; border: 1px solid var(--color-border); border-radius: 999px;
+      background: rgba(49, 95, 155, .045); color: var(--color-blue-dark);
+      font-size: .82rem; line-height: 1.4;
+    }
+
     .education-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
     .education-tags span { padding: .28rem .65rem; border-radius: 6px; background: #e9eef5; color: var(--color-blue-dark); font-size: .72rem; }
     .previous-education { display: block; margin: .2rem 0 0; padding: 1.2rem 0 0 40px; border-top: 1px solid var(--color-border); }
@@ -514,10 +531,21 @@
               <h3>Master’s Degree in Mechanical Engineering · INSA Lyon</h3>
             </div>
             <p class="education-detail">Lyon, France</p>
-            <ul class="education-points">
-              <li>[Specialization, coursework, or final-year project.]</li>
-              <li>[A second academic detail or outcome to highlight.]</li>
-            </ul>
+            <p class="education-specialization"><strong>Specialization:</strong> Mechanical Design and Modeling <span>(Conception &amp; Modélisation)</span></p>
+            <div class="education-coursework">
+              <h4>Selected coursework</h4>
+              <ul class="education-course-tags" aria-label="Selected INSA Lyon coursework">
+                <li>Applied Design of Mechanical Systems</li>
+                <li>Mechanical Transmissions</li>
+                <li>Integrated Design and Hydraulic Transmission</li>
+                <li>Modeling of Structures and Contacts</li>
+                <li>Fluid Mechanics and Thermal Engineering for Design</li>
+                <li>Computational Fluid Dynamics</li>
+                <li>Experimental Fluid Mechanics</li>
+                <li>CAD/CAE</li>
+                <li>Cross-disciplinary Project: From Requirements to Prototype</li>
+              </ul>
+            </div>
             <div class="education-tags"><span>Mechanical Engineering</span><span>France</span><span>Double degree</span></div>
           </article>
 
@@ -529,10 +557,20 @@
               <h3>Bachelor’s Degree in Mechanical Engineering · UTFPR Curitiba</h3>
             </div>
             <p class="education-detail">Curitiba, Brazil</p>
-            <ul class="education-points">
-              <li>[Relevant coursework, project, or academic focus from this period.]</li>
-              <li>[Another detail that helps explain this stage of your double degree.]</li>
-            </ul>
+            <div class="education-coursework">
+              <h4>Selected coursework</h4>
+              <ul class="education-course-tags" aria-label="Selected UTFPR coursework">
+                <li>Mechanisms</li>
+                <li>Heat Treatments</li>
+                <li>Thermodynamics I &amp; II</li>
+                <li>Fluid Mechanics I &amp; II</li>
+                <li>Heat Transfer I</li>
+                <li>Solid Mechanics I &amp; II</li>
+                <li>Dynamics</li>
+                <li>Foundry and Plastic Forming</li>
+                <li>Welding</li>
+              </ul>
+            </div>
             <div class="education-tags"><span>Mechanical Engineering</span><span>Brazil</span></div>
           </article>
 
