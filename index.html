@@ -270,33 +270,21 @@
 
     .about-me { background: var(--color-blue-dark); color: white; }
     .about-me .section-kicker { color: #cbdcf3; }
-    .about-me .section-note { color: rgba(255,255,255,.68); }
-    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-    .about-intro { max-width: 500px; color: rgba(255,255,255,.78); }
-    .about-intro p { margin: 0 0 1rem; }
-    .about-photo-lists { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-    .about-photo-group { padding: 1rem 1.1rem; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.045); }
-    .about-photo-group h3 { margin: 0 0 .45rem; color: #cbdcf3; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .about-gallery-list { margin: 0; padding: 0; list-style: none; }
-    .about-gallery-list li { border-top: 1px solid rgba(255,255,255,.17); }
-    .about-gallery-item summary {
-      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
-      padding: .75rem 0; color: white; cursor: pointer; font-size: .84rem; font-weight: 650; list-style: none;
+    .about-me .section-note { color: rgba(255,255,255,.72); }
+    .about-interest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .about-interest-group {
+      min-height: 170px; padding: 1.15rem 1.25rem;
+      border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.045);
     }
-    .about-gallery-item summary::-webkit-details-marker { display: none; }
-    .about-gallery-item summary:focus-visible { outline: 2px solid #cbdcf3; outline-offset: 3px; border-radius: 2px; }
-    .about-gallery-action { display: inline-flex; align-items: center; gap: .45rem; flex: 0 0 auto; color: rgba(255,255,255,.7); font-size: .68rem; font-weight: 500; }
-    .about-gallery-action::after {
-      content: "+"; display: grid; place-items: center; width: 1.2rem; height: 1.2rem;
-      border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: #cbdcf3; font-size: .85rem; line-height: 1;
+    .about-interest-group h3 {
+      margin: 0 0 .7rem; color: #cbdcf3; font-size: .76rem;
+      font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
     }
-    .about-gallery-item[open] .about-gallery-action::after { content: "−"; }
-    .about-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0 0 .85rem; }
-    .about-photo-slot {
-      aspect-ratio: 4 / 3; display: grid; place-items: center; margin: 0; padding: .45rem;
-      border: 1px dashed rgba(255,255,255,.28); background: rgba(255,255,255,.035);
-      color: rgba(255,255,255,.62); text-align: center; font-size: .68rem;
+    .about-interest-list {
+      margin: 0; padding-left: 1.1rem; color: rgba(255,255,255,.82);
+      font-size: .9rem; line-height: 1.6;
     }
+    .about-interest-list li + li { margin-top: .45rem; }
     footer { padding: 1.3rem 0; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .72rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
@@ -859,61 +847,29 @@
       <div class="wrap">
         <div class="section-heading">
           <div><div class="section-kicker">Beyond Engineering</div><h2>About Me</h2></div>
-          <p class="section-note">[A brief introduction to the person behind the engineering profile.]</p>
+          <p class="section-note">Outside engineering, I enjoy sport, culture, and learning about the world.</p>
         </div>
-        <div class="about-grid">
-          <div class="about-intro">
-            <p>[Share a little about your background, what motivates you, or how you like to spend your time.]</p>
-            <p>[Add a personal detail that gives visitors a sense of your personality.]</p>
-          </div>
-          <div class="about-photo-lists">
-            <section class="about-photo-group" aria-labelledby="about-interests-title">
-              <h3 id="about-interests-title">Interests</h3>
-              <ul class="about-gallery-list">
-              <li>
-                <details class="about-gallery-item">
-                  <summary><span>[Add an interest]</span><span class="about-gallery-action">View photos</span></summary>
-                  <div class="about-photo-grid">
-                    <figure class="about-photo-slot">Photo 1</figure>
-                    <figure class="about-photo-slot">Photo 2</figure>
-                  </div>
-                </details>
-              </li>
-              <li>
-                <details class="about-gallery-item">
-                  <summary><span>[Add another interest]</span><span class="about-gallery-action">View photos</span></summary>
-                  <div class="about-photo-grid">
-                    <figure class="about-photo-slot">Photo 3</figure>
-                    <figure class="about-photo-slot">Photo 4</figure>
-                  </div>
-                </details>
-              </li>
-              </ul>
-            </section>
-            <section class="about-photo-group" aria-labelledby="about-hobbies-title">
-              <h3 id="about-hobbies-title">Hobbies</h3>
-              <ul class="about-gallery-list">
-              <li>
-                <details class="about-gallery-item">
-                  <summary><span>[Add a hobby]</span><span class="about-gallery-action">View photos</span></summary>
-                  <div class="about-photo-grid">
-                    <figure class="about-photo-slot">Photo 1</figure>
-                    <figure class="about-photo-slot">Photo 2</figure>
-                  </div>
-                </details>
-              </li>
-              <li>
-                <details class="about-gallery-item">
-                  <summary><span>[Add another hobby]</span><span class="about-gallery-action">View photos</span></summary>
-                  <div class="about-photo-grid">
-                    <figure class="about-photo-slot">Photo 3</figure>
-                    <figure class="about-photo-slot">Photo 4</figure>
-                  </div>
-                </details>
-              </li>
-              </ul>
-            </section>
-          </div>
+        <div class="about-interest-grid">
+          <section class="about-interest-group" aria-labelledby="about-sports-title">
+            <h3 id="about-sports-title">Sports</h3>
+            <ul class="about-interest-list">
+              <li>Played futsal at a high level from 2011 to 2019.</li>
+              <li>Sports in general, especially Formula 1, basketball, and American football.</li>
+            </ul>
+          </section>
+          <section class="about-interest-group" aria-labelledby="about-culture-title">
+            <h3 id="about-culture-title">Culture &amp; Curiosity</h3>
+            <ul class="about-interest-list">
+              <li>Reading, movies, and pop culture.</li>
+              <li>Geography, geopolitics, and history.</li>
+            </ul>
+          </section>
+          <section class="about-interest-group" aria-labelledby="about-dance-title">
+            <h3 id="about-dance-title">Dance</h3>
+            <ul class="about-interest-list">
+              <li>Salsa.</li>
+            </ul>
+          </section>
         </div>
       </div>
     </section>
