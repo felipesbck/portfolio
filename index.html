@@ -300,7 +300,7 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   
-    /* Projects-only visual refresh: compact, editorial list in the existing blue-gray palette. */
+    /* Projects-only visual refresh: editorial list in the existing blue-gray palette. */
     #projects.section { padding: clamp(3.8rem, 7vw, 5.5rem) 0; }
     #projects .wrap { max-width: 820px; }
     #projects .section-heading { margin-bottom: 1.65rem; }
@@ -318,19 +318,22 @@
       border-top: 1px solid var(--color-border);
     }
     #projects .project-card {
-      min-height: 0; display: grid; grid-template-columns: 42px minmax(0, 1fr);
-      align-items: start; gap: 1rem; padding: 1.3rem .75rem;
+      min-height: 0; display: block; padding: 1.2rem .75rem 1.35rem;
       border: 0; border-bottom: 1px solid var(--color-border);
       background: transparent; transition: background .18s ease;
     }
     #projects .project-card:hover {
       transform: none; box-shadow: none; background: rgba(49, 95, 155, .035);
     }
-    #projects .project-meta { justify-content: flex-start; margin-top: .12rem; }
-    #projects .project-number {
-      color: var(--color-blue); font: 700 .72rem/1.5 var(--font-sans);
-      letter-spacing: .08em;
+    #projects .project-meta {
+      display: flex; align-items: baseline; justify-content: flex-start; gap: .55rem;
+      margin: 0 0 .38rem; color: var(--color-muted);
+      font-size: .67rem; font-weight: 650; letter-spacing: .08em;
+      text-transform: uppercase;
     }
+    #projects .project-year { color: var(--color-blue); font-weight: 800; font-variant-numeric: tabular-nums; }
+    #projects .project-meta-separator { color: var(--color-blue); }
+    #projects .project-institution { color: var(--color-muted); }
     #projects .project-card h3 {
       margin: 0 0 .38rem; font: 750 1rem/1.4 var(--font-sans);
       letter-spacing: -.015em;
@@ -340,14 +343,12 @@
       font-size: .86rem; line-height: 1.65;
     }
     @media (max-width: 560px) {
-      #projects .project-card {
-        grid-template-columns: 32px minmax(0, 1fr); gap: .65rem;
-        padding: 1.05rem .25rem;
-      }
+      #projects .project-card { padding: 1.05rem .25rem 1.15rem; }
+      #projects .project-meta { font-size: .62rem; gap: .4rem; }
       #projects .project-card h3 { font-size: .96rem; }
       #projects .project-card p { font-size: .82rem; }
     }
-  </style>
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -538,49 +539,77 @@
         </div>
         <div class="project-grid">
           <article class="project-card">
-            <div class="project-meta"><span class="project-number">01</span></div>
+            <div class="project-meta">
+              <span class="project-year">2026</span>
+              <span class="project-meta-separator" aria-hidden="true">·</span>
+              <span class="project-institution">INSA Lyon · LMFA</span>
+            </div>
             <div>
               <h3>Progressive Obstacle Representation in Urban Atmospheric Flow Simulation</h3>
               <p>Developed a CFD methodology to represent urban obstacles through a gradual porous-media approach. Gaussian filtering and resistance forces were assessed in a simplified 2D case and implemented in ANSYS Fluent.</p>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span class="project-number">02</span></div>
+            <div class="project-meta">
+              <span class="project-year">2024</span>
+              <span class="project-meta-separator" aria-hidden="true">·</span>
+              <span class="project-institution">UTFPR · Formula UTFPR</span>
+            </div>
             <div>
               <h3>Kinematic and Kinetic Analysis of a Formula Student Pedal Mechanism</h3>
               <p>Designed and analyzed the Formula UTFPR accelerator pedal mechanism using SolidWorks and MATLAB, examining its motion, force transmission, and dynamic behavior.</p>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span class="project-number">03</span></div>
+            <div class="project-meta">
+              <span class="project-year">2024</span>
+              <span class="project-meta-separator" aria-hidden="true">·</span>
+              <span class="project-institution">INSA Lyon · INSA Racing Team</span>
+            </div>
             <div>
               <h3>Wheel Alignment Measurement Rig for a Formula Student Car</h3>
               <p>Designed and structurally simulated a rig for measuring toe and camber, translating Formula Student vehicle requirements into mechanical specifications.</p>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span class="project-number">04</span></div>
+            <div class="project-meta">
+              <span class="project-year">2026</span>
+              <span class="project-meta-separator" aria-hidden="true">·</span>
+              <span class="project-institution">INSA Lyon · EURAVIA Lyon</span>
+            </div>
             <div>
               <h3>Fuselage and Flap Simulation</h3>
               <p>Built CFD models to analyze lift and drag, then evaluated how fuselage and flap geometry influenced aerodynamic performance.</p>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span class="project-number">05</span></div>
+            <div class="project-meta">
+              <span class="project-year">2025</span>
+              <span class="project-meta-separator" aria-hidden="true">·</span>
+              <span class="project-institution">INSA Lyon · INSERM</span>
+            </div>
             <div>
               <h3>Motorized Device for Assessing Upper-Limb Proprioception</h3>
               <p>Contributed to the design, construction, sizing, and structural verification of a motorized parallel robot in a multidisciplinary team of seven students.</p>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span class="project-number">06</span></div>
+            <div class="project-meta">
+              <span class="project-year">2024</span>
+              <span class="project-meta-separator" aria-hidden="true">·</span>
+              <span class="project-institution">INSA Lyon</span>
+            </div>
             <div>
               <h3>Solar Cooker Design</h3>
               <p>Designed a solar cooker that concentrates sunlight with a parabolic reflector and follows the sun automatically, with manual tilt adjustment for seasonal positioning.</p>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span class="project-number">07</span></div>
+            <div class="project-meta">
+              <span class="project-year">2024</span>
+              <span class="project-meta-separator" aria-hidden="true">·</span>
+              <span class="project-institution">INSA Lyon</span>
+            </div>
             <div>
               <h3>Automated Ski Lift Wheel Rubber Replacement System</h3>
               <p>Developed a mechanical concept to automate rubber replacement on ski-lift guide wheels, reducing manual hammering while keeping wheel handling operator-assisted.</p>
