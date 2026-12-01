@@ -372,6 +372,20 @@
       color: var(--color-blue-dark); font-size: .64rem; font-weight: 650;
       line-height: 1.25; white-space: nowrap;
     }
+
+    .hero-title-row { display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; }
+    .hero-title-row h1 { flex: 1 1 auto; min-width: 0; }
+    .hero-photo {
+      display: block; flex: 0 0 clamp(125px, 22vw, 225px); width: clamp(125px, 22vw, 225px);
+      aspect-ratio: 4 / 5; object-fit: cover; object-position: center 43%;
+      border: 1px solid var(--color-border); border-radius: 10px;
+      box-shadow: 0 18px 50px rgba(32, 42, 53, .12);
+    }
+    @media (max-width: 640px) {
+      .hero-title-row { gap: .85rem; }
+      .hero-title-row h1 { font-size: clamp(2.25rem, 8.2vw, 3.3rem); }
+      .hero-photo { flex-basis: clamp(88px, 29vw, 145px); width: clamp(88px, 29vw, 145px); }
+    }
 </style>
 </head>
 <body>
@@ -392,7 +406,10 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap hero-inner">
-        <h1>I’m Felipe</h1>
+        <div class="hero-title-row">
+          <h1>I’m Felipe</h1>
+          <img class="hero-photo" src="felipe-becker.jpg" alt="Portrait of Felipe Becker" fetchpriority="high">
+        </div>
         <p class="role">Mechanical Engineer — Numerical Simulation &amp; Mechanical Design</p>
         <p class="hero-copy">[A short introduction to your engineering background, areas of expertise, and the kind of work you are looking for.]</p>
         <div class="hero-contact-links" aria-label="Contact links">
