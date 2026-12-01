@@ -271,13 +271,14 @@
     .about-me { background: var(--color-blue-dark); color: white; }
     .about-me .section-kicker { color: #cbdcf3; }
     .about-me .section-note { color: rgba(255,255,255,.72); }
-    .about-interest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .about-interest-grid { border-top: 1px solid rgba(255,255,255,.2); }
     .about-interest-group {
-      min-height: 170px; padding: 1.15rem 1.25rem;
-      border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.045);
+      display: grid; grid-template-columns: minmax(150px, .38fr) minmax(0, 1fr);
+      gap: 2rem; padding: 1.15rem .15rem;
+      border-bottom: 1px solid rgba(255,255,255,.2);
     }
     .about-interest-group h3 {
-      margin: 0 0 .7rem; color: #cbdcf3; font-size: .76rem;
+      margin: .08rem 0 0; color: #cbdcf3; font-size: .76rem;
       font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
     }
     .about-interest-list {
@@ -850,6 +851,12 @@
           <p class="section-note">Outside engineering, I enjoy sport, culture, and learning about the world.</p>
         </div>
         <div class="about-interest-grid">
+          <section class="about-interest-group" aria-labelledby="about-volunteering-title">
+            <h3 id="about-volunteering-title">Volunteering</h3>
+            <ul class="about-interest-list">
+              <li>Volunteer work with Emmaüs Lyon (2026).</li>
+            </ul>
+          </section>
           <section class="about-interest-group" aria-labelledby="about-sports-title">
             <h3 id="about-sports-title">Sports</h3>
             <ul class="about-interest-list">
@@ -862,12 +869,6 @@
             <ul class="about-interest-list">
               <li>Reading (currently: <em>Endurance: Shackleton’s Incredible Voyage</em> by Alfred Lansing), movies, and pop culture.</li>
               <li>Geography, geopolitics, and history.</li>
-            </ul>
-          </section>
-          <section class="about-interest-group" aria-labelledby="about-volunteering-title">
-            <h3 id="about-volunteering-title">Volunteering</h3>
-            <ul class="about-interest-list">
-              <li>Volunteer work with Emmaüs Lyon (2026).</li>
             </ul>
           </section>
         </div>
