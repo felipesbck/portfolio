@@ -188,11 +188,16 @@
     .experience-details[open] summary::after { content: "−"; }
     .experience-details-label--open, .experience-details[open] .experience-details-label--closed { display: none; }
     .experience-details[open] .experience-details-label--open { display: inline; }
-    .experience-detail-copy {
-      max-width: 680px; margin: .7rem 0 0; padding: .75rem 1rem;
+    .experience-detail-list {
+      max-width: 680px; margin: .7rem 0 0; padding: .75rem 1rem .75rem 2.1rem;
       border-left: 2px solid var(--color-blue); background: var(--color-surface);
       color: var(--color-muted); font-size: .86rem;
     }
+    .experience-detail-list li + li { margin-top: .45rem; }
+    .experience-detail-list a {
+      color: var(--color-blue-dark); font-weight: 650; text-underline-offset: 3px;
+    }
+    .experience-detail-list a:hover, .experience-detail-list a:focus-visible { color: var(--color-blue); }
     .education-entry { position: relative; padding: 0 0 2.2rem 40px; }
     .timeline-dot { position: absolute; z-index: 1; left: 2px; top: 4px; width: 22px; height: 22px; border: 3px solid var(--color-surface); border-radius: 50%; background: var(--color-background); box-shadow: 0 0 0 2px var(--color-blue); }
     .education-date { margin-bottom: .35rem; color: var(--color-blue); font-size: .78rem; font-weight: 750; }
@@ -553,7 +558,11 @@
             <p class="experience-location">Toulouse, France</p>
             <details class="experience-details">
               <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
-              <p class="experience-detail-copy">Contributed to an aerodynamic drag-reduction study for a regional train roof, preparing geometries and running CFD campaigns. Compared configurations using OpenFOAM and Cadence Fidelity, applied DAFoam-based shape optimization, and post-processed results to support design recommendations. The evaluated configurations showed an 8.95% reduction in SCx.</p>
+<ul class="experience-detail-list">
+                <li>Contributed to an aerodynamic drag-reduction study for an ALSTOM regional train roof.</li>
+                <li>Prepared geometries, ran CFD campaigns with OpenFOAM and Cadence Fidelity, and post-processed the results.</li>
+                <li>Used DAFoam-based shape optimization to compare configurations; the evaluated designs showed an 8.95% reduction in SCx.</li>
+              </ul>
               <div class="experience-tags" aria-label="Experience skills"><span class="experience-tag">CFD</span><span class="experience-tag">OpenFOAM</span><span class="experience-tag">Cadence Fidelity</span><span class="experience-tag">DAFoam</span><span class="experience-tag">Aerodynamic optimization</span><span class="experience-tag">Post-processing</span></div>
             </details>
           </article>
@@ -568,7 +577,10 @@
             <p class="experience-location">Curitiba, Brazil</p>
             <details class="experience-details">
               <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
-              <p class="experience-detail-copy">Supported students in Fluid Mechanics, helping them solve exercises on pressure, momentum, and fluid flow while clarifying the concepts and methods behind each problem.</p>
+<ul class="experience-detail-list">
+                <li>Supported students during Fluid Mechanics classes and exercises.</li>
+                <li>Helped clarify pressure, momentum, and fluid-flow concepts through step-by-step problem-solving.</li>
+              </ul>
               <div class="experience-tags" aria-label="Experience skills"><span class="experience-tag">Fluid mechanics</span><span class="experience-tag">Tutoring</span><span class="experience-tag">Technical communication</span><span class="experience-tag">Problem-solving</span></div>
             </details>
           </article>
@@ -583,7 +595,11 @@
             <p class="experience-location">Curitiba, Brazil</p>
             <details class="experience-details">
               <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
-              <p class="experience-detail-copy">Investigated the thermal behavior of a submersible centrifugal pump through conjugate heat transfer simulations in ANSYS CFX. Helped set up the experimental test bench, performed mesh-independence studies, and compared simulation results with measurements, with temperature discrepancies of up to 3 °C. The work contributed to a co-authored article in IEEE Sensors Journal (2025).</p>
+<ul class="experience-detail-list">
+                <li>Studied the thermal behavior of a submersible centrifugal pump using conjugate heat transfer simulations in ANSYS CFX.</li>
+                <li>Helped set up the experimental test bench, performed mesh-independence studies, and compared simulations with measurements, with temperature discrepancies of up to 3 °C.</li>
+                <li>Co-authored <a href="https://doi.org/10.1109/JSEN.2026.3687156" target="_blank" rel="noopener noreferrer">“Temperature and Vibration Analysis of a Single-Stage Submersible Pump Using Optical Fiber Sensing and CFD Simulation”</a>, published in IEEE Sensors Journal in 2026.</li>
+              </ul>
               <div class="experience-tags" aria-label="Experience skills"><span class="experience-tag">ANSYS CFX</span><span class="experience-tag">Conjugate heat transfer</span><span class="experience-tag">URANS</span><span class="experience-tag">Thermal analysis</span><span class="experience-tag">Mesh independence</span><span class="experience-tag">Experimental validation</span><span class="experience-tag">Scientific writing</span></div>
             </details>
           </article>
@@ -598,7 +614,11 @@
             <p class="experience-location">Curitiba, Brazil</p>
             <details class="experience-details">
               <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
-              <p class="experience-detail-copy">Led brake-system development for Formula UTFPR, coordinating design, validation, manufacturing, and vehicle integration. Designed components in SOLIDWORKS and performed structural validation in ANSYS Structural, working with other subsystems to balance performance, packaging, manufacturability, and deadlines.</p>
+<ul class="experience-detail-list">
+                <li>Led brake-system development for Formula UTFPR, coordinating design, validation, manufacturing, and vehicle integration.</li>
+                <li>Designed components in SOLIDWORKS and evaluated their structural performance with ANSYS Structural.</li>
+                <li>Worked with other subsystems to balance performance, packaging, manufacturability, and deadlines.</li>
+              </ul>
               <div class="experience-tags" aria-label="Experience skills"><span class="experience-tag">SOLIDWORKS</span><span class="experience-tag">ANSYS Structural</span><span class="experience-tag">Brake design</span><span class="experience-tag">Structural analysis</span><span class="experience-tag">Manufacturing</span><span class="experience-tag">Validation</span><span class="experience-tag">Teamwork</span></div>
             </details>
           </article>
