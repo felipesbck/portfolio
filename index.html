@@ -211,7 +211,7 @@
     .previous-education p { margin: 0; color: var(--color-muted); font-size: .82rem; }
     .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     .project-card {
-      min-height: 265px; display: flex; flex-direction: column;
+      min-height: 180px; display: flex; flex-direction: column;
       justify-content: space-between; padding: clamp(1.4rem, 3vw, 2rem);
       border: 1px solid var(--color-border); background: var(--color-surface);
       transition: transform .2s ease, box-shadow .2s ease;
@@ -224,7 +224,7 @@
     }
     .project-number { color: var(--color-blue); font-family: var(--font-serif); font-size: 1rem; }
     .project-card h3 {
-      margin: 2rem 0 .55rem; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 var(--font-serif);
+      margin: 2rem 0 0; font: 400 clamp(1.45rem, 2.4vw, 2rem)/1.12 var(--font-serif);
       letter-spacing: -.03em;
     }
     .project-card p { margin: 0; color: var(--color-muted); font-size: .86rem; }
@@ -426,20 +426,6 @@
         <div class="experience-timeline">
           <article class="experience-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2026</div>
-            <div class="experience-heading">
-              <img class="experience-logo experience-logo--lmfa" src="lmfa-logo.png" alt="LMFA logo" loading="lazy">
-              <h3>Progressive Obstacle Representation in Urban Atmospheric Flow Simulation · LMFA — INSA Lyon</h3>
-            </div>
-            <p class="experience-location">Lyon, France</p>
-            <details class="experience-details">
-              <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
-              <p class="experience-detail-copy">[Describe the research question, simulation approach, and main outcomes of this project.]</p>
-            </details>
-          </article>
-
-          <article class="experience-entry">
-            <span class="timeline-dot" aria-hidden="true"></span>
             <div class="experience-date">August 2025 – January 2026</div>
             <div class="experience-heading">
               <img class="experience-logo experience-logo--alten" src="alten-logo-transparent-v2.png" alt="ALTEN logo" loading="lazy">
@@ -501,24 +487,31 @@
       <div class="wrap">
         <div class="section-heading">
           <div><div class="section-kicker">Engineering work</div><h2>Projects</h2></div>
-          <p class="section-note">[A brief introduction to the technical projects featured below.]</p>
         </div>
         <div class="project-grid">
           <article class="project-card">
-            <div class="project-meta"><span>[Project area]</span><span class="project-number">01</span></div>
-            <div><h3>[Project title]</h3><p>[Describe the engineering question, your approach, and the main outcome.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Software]</span></div></div>
+            <div class="project-meta"><span class="project-number">01</span></div>
+            <h3>Kinematic and Kinetic Analysis of a Formula Student Pedal Mechanism</h3>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span>[Project area]</span><span class="project-number">02</span></div>
-            <div><h3>[Project title]</h3><p>[Describe the system studied and the part you contributed to the work.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Software]</span></div></div>
+            <div class="project-meta"><span class="project-number">02</span></div>
+            <h3>Wheel Alignment Measurement Rig for a Formula Student Car</h3>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span>[Project area]</span><span class="project-number">03</span></div>
-            <div><h3>[Project title]</h3><p>[Briefly explain the challenge, analysis, and what you learned from it.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Software]</span></div></div>
+            <div class="project-meta"><span class="project-number">03</span></div>
+            <h3>Fuselage and Flap Simulation</h3>
           </article>
           <article class="project-card">
-            <div class="project-meta"><span>[Project area]</span><span class="project-number">04</span></div>
-            <div><h3>[Project title]</h3><p>[Use this space for another simulation, design, or multidisciplinary project.]</p><div class="tags"><span class="tag">[Method]</span><span class="tag">[Software]</span></div></div>
+            <div class="project-meta"><span class="project-number">04</span></div>
+            <h3>Progressive Obstacle Representation in Urban Atmospheric Flow Simulation</h3>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span class="project-number">05</span></div>
+            <h3>Solar Cooker Design</h3>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span class="project-number">06</span></div>
+            <h3>Automated Ski Lift Wheel Rubber Replacement System</h3>
           </article>
         </div>
       </div>
