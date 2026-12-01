@@ -325,6 +325,10 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   
+    #now .now-summary {
+      max-width: 700px; margin: .35rem 0 0; color: var(--color-muted);
+      font-size: .87rem; line-height: 1.65;
+    }
     #projects .project-summary {
       max-width: 700px; margin: .35rem 0 0; color: var(--color-muted);
       font-size: .87rem; line-height: 1.65;
@@ -392,6 +396,7 @@
       <div class="nav-links" id="nav-links">
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
+        <a href="#now">Now</a>
         <a href="#projects">Projects</a>
         <a href="#about-me">About me</a>
       </div>
@@ -613,19 +618,49 @@
       </div>
     </section>
 
+    <section class="section" id="now">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">Current chapter</div><h2>Now</h2></div>
+          <p class="section-note">A brief look at what I’m focused on today and the milestones that brought me here.</p>
+        </div>
+        <div class="experience-timeline">
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">Now</div>
+            <div class="experience-heading"><h3>Looking for a full-time engineering role</h3></div>
+            <p class="now-summary">I’m looking to join an engineering team working with numerical simulation, including CFD and FEA, fluid and solid mechanics, and mechanical design.</p>
+          </article>
+
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">In progress</div>
+            <div class="experience-heading"><h3>Side projects</h3></div>
+          </article>
+
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">August 2026</div>
+            <div class="experience-heading"><h3>Graduated in Mechanical Engineering · UTFPR Curitiba</h3></div>
+            <p class="experience-location">Curitiba, Brazil</p>
+          </article>
+
+          <article class="experience-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">July 2026</div>
+            <div class="experience-heading"><h3>Completed Mechanical Engineering degree · INSA Lyon</h3></div>
+            <p class="experience-location">Lyon, France</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-white" id="projects">
       <div class="wrap">
         <div class="section-heading">
           <div><div class="section-kicker">Engineering work</div><h2>Projects</h2></div>
         </div>
         <div class="experience-timeline project-timeline">
-          <article class="experience-entry project-entry project-now">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2026 – Present</div>
-            <div class="experience-heading"><h3>Now</h3></div>
-            <p class="experience-location">Recent work and current focus</p>
-            <p class="project-summary">A snapshot of what I have worked on this year and what I am developing now.</p>
-          </article>
           <article class="experience-entry project-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="experience-date">2026</div>
