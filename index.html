@@ -354,6 +354,29 @@
       #projects .project-card p { font-size: .82rem; }
     }
 
+    #projects .project-details { max-width: 680px; margin-top: .65rem; }
+    #projects .project-details summary {
+      display: inline-flex; align-items: center; gap: .45rem;
+      color: var(--color-blue); font-size: .76rem; font-weight: 750;
+      cursor: pointer; list-style: none;
+    }
+    #projects .project-details summary::-webkit-details-marker { display: none; }
+    #projects .project-details summary::after {
+      content: "+"; display: grid; place-items: center; width: 1.05rem; height: 1.05rem;
+      border: 1px solid var(--color-border); border-radius: 50%; font-size: .8rem; line-height: 1;
+    }
+    #projects .project-details[open] summary::after { content: "−"; }
+    #projects .project-details summary:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 4px; border-radius: 2px; }
+    #projects .project-details-label--open,
+    #projects .project-details[open] .project-details-label--closed { display: none; }
+    #projects .project-details[open] .project-details-label--open { display: inline; }
+    #projects .project-detail-list {
+      max-width: 680px; margin: .6rem 0 0; padding: .8rem 1rem .8rem 2.1rem;
+      border-left: 2px solid var(--color-blue); background: var(--color-surface);
+      color: var(--color-muted); font-size: .82rem; line-height: 1.6;
+    }
+    #projects .project-detail-list li + li { margin-top: .42rem; }
+
     #projects .project-tags {
       display: flex; flex-wrap: wrap; align-items: center; gap: .38rem;
       margin-top: .62rem;
@@ -467,7 +490,7 @@
       <div class="wrap">
         <div class="section-heading">
           <div><div class="section-kicker">Academic background</div><h2>Education</h2></div>
-          <p class="section-note">[A short introduction to your studies and international academic path.]</p>
+          
         </div>
 
         <div class="degree-banner">
@@ -641,6 +664,14 @@
             <div>
               <h3>Progressive Obstacle Representation in Urban Atmospheric Flow Simulation</h3>
               <p>Developed a CFD methodology to represent urban obstacles through a gradual porous-media approach. Gaussian filtering and resistance forces were assessed in a simplified 2D case and implemented in ANSYS Fluent.</p>
+              <details class="project-details">
+                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
+                <ul class="project-detail-list">
+                <li>Set up a two-dimensional urban-flow case with four 10 × 10 m obstacles in a 60 × 60 m domain, across several mesh resolutions and inflow speeds.</li>
+                <li>Applied Gaussian filtering to explicit-building results to explore progressively coarser representations of the urban canopy.</li>
+                <li>Implemented obstacle effects through porous resistance and source terms in ANSYS Fluent, then used Python to compare the model with simulations that explicitly resolved the buildings.</li>
+                </ul>
+              </details>
             </div>
             <div class="project-tags" aria-label="Project skills"><span class="project-tag">ANSYS Fluent</span><span class="project-tag">Python</span></div>
           </article>
@@ -653,6 +684,14 @@
             <div>
               <h3>Kinematic and Kinetic Analysis of a Formula Student Pedal Mechanism</h3>
               <p>Designed and analyzed the Formula UTFPR accelerator pedal mechanism using SolidWorks and MATLAB, examining its motion, force transmission, and dynamic behavior.</p>
+              <details class="project-details">
+                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
+                <ul class="project-detail-list">
+                <li>Developed a kinematic and kinetic analysis of the Formula UTFPR accelerator pedal mechanism.</li>
+                <li>Used SOLIDWORKS to model the geometry and MATLAB to relate pedal motion and geometry to force transmission and applied loads.</li>
+                <li>The analysis helped the team understand the mechanism’s movement and mechanical behavior.</li>
+                </ul>
+              </details>
             </div>
             <div class="project-tags" aria-label="Project skills"><span class="project-tag">SOLIDWORKS</span><span class="project-tag">MATLAB</span></div>
           </article>
@@ -665,6 +704,14 @@
             <div>
               <h3>Wheel Alignment Measurement Rig for a Formula Student Car</h3>
               <p>Designed and structurally simulated a rig for measuring toe and camber, translating Formula Student vehicle requirements into mechanical specifications.</p>
+              <details class="project-details">
+                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
+                <ul class="project-detail-list">
+                <li>Worked with the INSA Racing Team’s internal client to translate vehicle setup needs into requirements for measuring and adjusting toe and camber.</li>
+                <li>Developed the mechanical design of the measurement rig and assessed its structural behavior using SOLIDWORKS and Abaqus.</li>
+                <li>The project combined teamwork and project coordination to support precise, repeatable wheel alignment.</li>
+                </ul>
+              </details>
               <div class="project-tags" aria-label="Project skills"><span class="project-tag">Teamwork</span><span class="project-tag">SOLIDWORKS</span><span class="project-tag">Abaqus</span></div>
             </div>
           </article>
@@ -677,6 +724,14 @@
             <div>
               <h3>Fuselage and Flap Simulation</h3>
               <p>Built CFD models to analyze lift and drag, then evaluated how fuselage and flap geometry influenced aerodynamic performance.</p>
+              <details class="project-details">
+                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
+                <ul class="project-detail-list">
+                <li>Developed a CFD workflow to calculate lift and drag coefficients for an aircraft model.</li>
+                <li>Prepared the geometry and mesh, selected a turbulence model, set up the simulations, and analyzed the results.</li>
+                <li>Compared fuselage and flap configurations to understand their influence on aerodynamic performance.</li>
+                </ul>
+              </details>
             </div>
             <div class="project-tags" aria-label="Project skills"><span class="project-tag">ANSYS Fluent</span><span class="project-tag">SOLIDWORKS</span></div>
           </article>
@@ -689,6 +744,14 @@
             <div>
               <h3>Motorized Device for Assessing Upper-Limb Proprioception</h3>
               <p>Contributed to the design, construction, sizing, and structural verification of a motorized parallel robot in a multidisciplinary team of seven students.</p>
+              <details class="project-details">
+                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
+                <ul class="project-detail-list">
+                <li>Designed a motorized parallel-robot prototype to assess upper-limb proprioception in sagittal and horizontal planes.</li>
+                <li>Contributed to the mechanical design of the robot, arm support, and measurement system while considering safety, ergonomics, precision, and manufacturability.</li>
+                <li>Worked on CAD, component sizing, material selection, and finite-element checks with a seven-student team and an external research client, from functional analysis to a physical prototype.</li>
+                </ul>
+              </details>
               <div class="project-tags" aria-label="Project skills"><span class="project-tag">Teamwork</span><span class="project-tag">CATIA V5</span><span class="project-tag">3DEXPERIENCE</span><span class="project-tag">Fabrication</span></div>
             </div>
           </article>
@@ -701,6 +764,14 @@
             <div>
               <h3>Solar Cooker Design</h3>
               <p>Designed a solar cooker that concentrates sunlight with a parabolic reflector and follows the sun automatically, with manual tilt adjustment for seasonal positioning.</p>
+              <details class="project-details">
+                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
+                <ul class="project-detail-list">
+                <li>Designed for cooking where access to electricity is limited, concentrating sunlight reflected by a parabolic surface onto the cooking point.</li>
+                <li>Developed an automatic sun-tracking concept using an Arduino-controlled stepper motor and a 3.5 V solar panel, alongside manual tilt adjustment from 22° to 68°.</li>
+                <li>The design targets included about 2 m² of reflective area and four hours of autonomy; the CAD concept also considered a foldable reflector and adjustable pot support.</li>
+                </ul>
+              </details>
               <div class="project-tags" aria-label="Project skills"><span class="project-tag">Teamwork</span><span class="project-tag">3DEXPERIENCE</span><span class="project-tag">CATIA V5</span></div>
             </div>
           </article>
@@ -713,6 +784,14 @@
             <div>
               <h3>Automated Ski Lift Wheel Rubber Replacement System</h3>
               <p>Developed a mechanical concept to automate rubber replacement on ski-lift guide wheels, reducing manual hammering while keeping wheel handling operator-assisted.</p>
+              <details class="project-details">
+                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
+                <ul class="project-detail-list">
+                <li>Addressed the labor-intensive replacement of rubber on ski-lift guide wheels, with the goal of reducing manual hammering.</li>
+                <li>Compared alternative concepts and developed a hydraulically actuated pressing system with a welded frame and a separate hydraulic power unit.</li>
+                <li>Created a parameterized CAD assembly for three wheel diameters. The device presses in the replacement rubber; an operator still removes the old rubber and handles wheel mounting.</li>
+                </ul>
+              </details>
               <div class="project-tags" aria-label="Project skills"><span class="project-tag">Teamwork</span><span class="project-tag">3DEXPERIENCE</span><span class="project-tag">CATIA V5</span></div>
             </div>
           </article>
