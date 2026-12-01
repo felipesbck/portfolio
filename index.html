@@ -325,95 +325,15 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   
-    /* Projects-only visual refresh: editorial list in the existing blue-gray palette. */
-    #projects.section { padding: clamp(3.8rem, 7vw, 5.5rem) 0; }
-    #projects .wrap { max-width: 820px; }
-    #projects .section-heading { margin-bottom: 1.65rem; }
-    #projects .section-kicker { color: var(--color-muted); font-size: .66rem; letter-spacing: .13em; }
-    #projects h2 {
-      margin-top: .35rem; font-size: clamp(2rem, 4vw, 2.8rem);
-      letter-spacing: -.035em;
+    #projects .project-summary {
+      max-width: 700px; margin: .35rem 0 0; color: var(--color-muted);
+      font-size: .87rem; line-height: 1.65;
     }
-    #projects h2::after {
-      content: ""; display: block; width: 76px; height: 2px;
-      margin-top: .62rem; background: var(--color-blue);
-    }
-    #projects .project-grid {
-      display: flex; flex-direction: column; gap: 0;
-      border-top: 1px solid var(--color-border);
-    }
-    #projects .project-card {
-      min-height: 0; display: block; padding: 1.2rem .75rem 1.35rem;
-      border: 0; border-bottom: 1px solid var(--color-border);
-      background: transparent; transition: background .18s ease;
-    }
-    #projects .project-card:hover {
-      transform: none; box-shadow: none; background: rgba(49, 95, 155, .035);
-    }
-    #projects .project-meta {
-      display: flex; align-items: baseline; justify-content: flex-start; gap: .55rem;
-      margin: 0 0 .38rem; color: var(--color-muted);
-      font-size: .67rem; font-weight: 650; letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    #projects .project-year { color: var(--color-blue); font-weight: 800; font-variant-numeric: tabular-nums; }
-    #projects .project-meta-separator { color: var(--color-blue); }
-    #projects .project-institution { color: var(--color-muted); }
-    #projects .project-card h3 {
-      margin: 0 0 .38rem; font: 750 1rem/1.4 var(--font-sans);
-      letter-spacing: -.015em;
-    }
-    #projects .project-card p {
-      max-width: 680px; margin: 0; color: var(--color-muted);
-      font-size: .86rem; line-height: 1.65;
-    }
-    @media (max-width: 560px) {
-      #projects .project-card { padding: 1.05rem .25rem 1.15rem; }
-      #projects .project-meta { font-size: .62rem; gap: .4rem; }
-      #projects .project-card h3 { font-size: .96rem; }
-      #projects .project-card p { font-size: .82rem; }
-    }
-
-    #projects .project-details { max-width: 680px; margin-top: .65rem; }
-    #projects .project-details summary {
-      display: inline-flex; align-items: center; gap: .45rem;
-      color: var(--color-blue); font-size: .76rem; font-weight: 750;
-      cursor: pointer; list-style: none;
-    }
-    #projects .project-details summary::-webkit-details-marker { display: none; }
-    #projects .project-details summary::after {
-      content: "+"; display: grid; place-items: center; width: 1.05rem; height: 1.05rem;
-      border: 1px solid var(--color-border); border-radius: 50%; font-size: .8rem; line-height: 1;
-    }
-    #projects .project-details[open] summary::after { content: "−"; }
-    #projects .project-details summary:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 4px; border-radius: 2px; }
-    #projects .project-details-label--open,
-    #projects .project-details[open] .project-details-label--closed { display: none; }
-    #projects .project-details[open] .project-details-label--open { display: inline; }
-    #projects .project-detail-list {
-      max-width: 680px; margin: .6rem 0 0; padding: .8rem 1rem .8rem 2.1rem;
-      border-left: 2px solid var(--color-blue); background: var(--color-surface);
-      color: var(--color-muted); font-size: .82rem; line-height: 1.6;
-    }
-    #projects .project-detail-list li + li { margin-top: .42rem; }
-
-    #projects .project-tags {
+    #experience .experience-tags, #projects .experience-tags {
       display: flex; flex-wrap: wrap; align-items: center; gap: .38rem;
       margin-top: .62rem;
     }
-    #projects .project-tag {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: .14rem .5rem; border: 1px solid var(--color-border);
-      border-radius: 999px; background: rgba(49, 95, 155, .045);
-      color: var(--color-blue-dark); font-size: .64rem; font-weight: 650;
-      line-height: 1.25; white-space: nowrap;
-    }
-
-    #experience .experience-tags {
-      display: flex; flex-wrap: wrap; align-items: center; gap: .38rem;
-      margin-top: .62rem;
-    }
-    #experience .experience-tag {
+    #experience .experience-tag, #projects .experience-tag {
       display: inline-flex; align-items: center; justify-content: center;
       padding: .14rem .5rem; border: 1px solid var(--color-border);
       border-radius: 999px; background: rgba(49, 95, 155, .045);
@@ -698,146 +618,131 @@
         <div class="section-heading">
           <div><div class="section-kicker">Engineering work</div><h2>Projects</h2></div>
         </div>
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-meta">
-              <span class="project-year">2026</span>
-              <span class="project-meta-separator" aria-hidden="true">·</span>
-              <span class="project-institution">INSA Lyon · LMFA</span>
-            </div>
-            <div>
-              <h3>Progressive Obstacle Representation in Urban Atmospheric Flow Simulation</h3>
-              <p>Developed a CFD methodology to represent urban obstacles through a gradual porous-media approach. Gaussian filtering and resistance forces were assessed in a simplified 2D case and implemented in ANSYS Fluent.</p>
-              <details class="project-details">
-                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
-                <ul class="project-detail-list">
+        <div class="experience-timeline project-timeline">
+          <article class="experience-entry project-entry project-now">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2026 – Present</div>
+            <div class="experience-heading"><h3>Now</h3></div>
+            <p class="experience-location">Recent work and current focus</p>
+            <p class="project-summary">A snapshot of what I have worked on this year and what I am developing now.</p>
+          </article>
+          <article class="experience-entry project-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2026</div>
+            <div class="experience-heading"><h3>Progressive Obstacle Representation in Urban Atmospheric Flow Simulation</h3></div>
+            <p class="experience-location">INSA Lyon · LMFA</p>
+            <p class="project-summary">Developed a CFD methodology to represent urban obstacles through a gradual porous-media approach. Gaussian filtering and resistance forces were assessed in a simplified 2D case and implemented in ANSYS Fluent.</p>
+            <details class="experience-details">
+                <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
+                <ul class="experience-detail-list">
                 <li>Set up a two-dimensional urban-flow case with four 10 × 10 m obstacles in a 60 × 60 m domain, across several mesh resolutions and inflow speeds.</li>
                 <li>Applied Gaussian filtering to explicit-building results to explore progressively coarser representations of the urban canopy.</li>
                 <li>Implemented obstacle effects through porous resistance and source terms in ANSYS Fluent, then used Python to compare the model with simulations that explicitly resolved the buildings.</li>
                 </ul>
               </details>
-            </div>
-            <div class="project-tags" aria-label="Project skills"><span class="project-tag">ANSYS Fluent</span><span class="project-tag">Python</span></div>
+            <div class="experience-tags" aria-label="Project skills"><span class="experience-tag">ANSYS Fluent</span><span class="experience-tag">Python</span></div>
           </article>
-          <article class="project-card">
-            <div class="project-meta">
-              <span class="project-year">2024</span>
-              <span class="project-meta-separator" aria-hidden="true">·</span>
-              <span class="project-institution">UTFPR · Formula UTFPR</span>
-            </div>
-            <div>
-              <h3>Kinematic and Kinetic Analysis of a Formula Student Pedal Mechanism</h3>
-              <p>Designed and analyzed the Formula UTFPR accelerator pedal mechanism using SolidWorks and MATLAB, examining its motion, force transmission, and dynamic behavior.</p>
-              <details class="project-details">
-                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
-                <ul class="project-detail-list">
+
+          <article class="experience-entry project-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2024</div>
+            <div class="experience-heading"><h3>Kinematic and Kinetic Analysis of a Formula Student Pedal Mechanism</h3></div>
+            <p class="experience-location">UTFPR · Formula UTFPR</p>
+            <p class="project-summary">Designed and analyzed the Formula UTFPR accelerator pedal mechanism using SolidWorks and MATLAB, examining its motion, force transmission, and dynamic behavior.</p>
+            <details class="experience-details">
+                <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
+                <ul class="experience-detail-list">
                 <li>Developed a kinematic and kinetic analysis of the Formula UTFPR accelerator pedal mechanism.</li>
                 <li>Used SOLIDWORKS to model the geometry and MATLAB to relate pedal motion and geometry to force transmission and applied loads.</li>
                 <li>The analysis helped the team understand the mechanism’s movement and mechanical behavior.</li>
                 </ul>
               </details>
-            </div>
-            <div class="project-tags" aria-label="Project skills"><span class="project-tag">SOLIDWORKS</span><span class="project-tag">MATLAB</span></div>
+            <div class="experience-tags" aria-label="Project skills"><span class="experience-tag">SOLIDWORKS</span><span class="experience-tag">MATLAB</span></div>
           </article>
-          <article class="project-card">
-            <div class="project-meta">
-              <span class="project-year">2024</span>
-              <span class="project-meta-separator" aria-hidden="true">·</span>
-              <span class="project-institution">INSA Lyon · INSA Racing Team</span>
-            </div>
-            <div>
-              <h3>Wheel Alignment Measurement Rig for a Formula Student Car</h3>
-              <p>Designed and structurally simulated a rig for measuring toe and camber, translating Formula Student vehicle requirements into mechanical specifications.</p>
-              <details class="project-details">
-                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
-                <ul class="project-detail-list">
+
+          <article class="experience-entry project-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2024</div>
+            <div class="experience-heading"><h3>Wheel Alignment Measurement Rig for a Formula Student Car</h3></div>
+            <p class="experience-location">INSA Lyon · INSA Racing Team</p>
+            <p class="project-summary">Designed and structurally simulated a rig for measuring toe and camber, translating Formula Student vehicle requirements into mechanical specifications.</p>
+            <details class="experience-details">
+                <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
+                <ul class="experience-detail-list">
                 <li>Worked with the INSA Racing Team’s internal client to translate vehicle setup needs into requirements for measuring and adjusting toe and camber.</li>
                 <li>Developed the mechanical design of the measurement rig and assessed its structural behavior using SOLIDWORKS and Abaqus.</li>
                 <li>The project combined teamwork and project coordination to support precise, repeatable wheel alignment.</li>
                 </ul>
               </details>
-              <div class="project-tags" aria-label="Project skills"><span class="project-tag">Teamwork</span><span class="project-tag">SOLIDWORKS</span><span class="project-tag">Abaqus</span></div>
-            </div>
+            <div class="experience-tags" aria-label="Project skills"><span class="experience-tag">Teamwork</span><span class="experience-tag">SOLIDWORKS</span><span class="experience-tag">Abaqus</span></div>
           </article>
-          <article class="project-card">
-            <div class="project-meta">
-              <span class="project-year">2026</span>
-              <span class="project-meta-separator" aria-hidden="true">·</span>
-              <span class="project-institution">INSA Lyon · EURAVIA Lyon</span>
-            </div>
-            <div>
-              <h3>Fuselage and Flap Simulation</h3>
-              <p>Built CFD models to analyze lift and drag, then evaluated how fuselage and flap geometry influenced aerodynamic performance.</p>
-              <details class="project-details">
-                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
-                <ul class="project-detail-list">
+
+          <article class="experience-entry project-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2026</div>
+            <div class="experience-heading"><h3>Fuselage and Flap Simulation</h3></div>
+            <p class="experience-location">INSA Lyon · EURAVIA Lyon</p>
+            <p class="project-summary">Built CFD models to analyze lift and drag, then evaluated how fuselage and flap geometry influenced aerodynamic performance.</p>
+            <details class="experience-details">
+                <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
+                <ul class="experience-detail-list">
                 <li>Developed a CFD workflow to calculate lift and drag coefficients for an aircraft model.</li>
                 <li>Prepared the geometry and mesh, selected a turbulence model, set up the simulations, and analyzed the results.</li>
                 <li>Compared fuselage and flap configurations to understand their influence on aerodynamic performance.</li>
                 </ul>
               </details>
-            </div>
-            <div class="project-tags" aria-label="Project skills"><span class="project-tag">ANSYS Fluent</span><span class="project-tag">SOLIDWORKS</span></div>
+            <div class="experience-tags" aria-label="Project skills"><span class="experience-tag">ANSYS Fluent</span><span class="experience-tag">SOLIDWORKS</span></div>
           </article>
-          <article class="project-card">
-            <div class="project-meta">
-              <span class="project-year">2025</span>
-              <span class="project-meta-separator" aria-hidden="true">·</span>
-              <span class="project-institution">INSA Lyon · INSERM</span>
-            </div>
-            <div>
-              <h3>Motorized Device for Assessing Upper-Limb Proprioception</h3>
-              <p>Contributed to the design, construction, sizing, and structural verification of a motorized parallel robot in a multidisciplinary team of seven students.</p>
-              <details class="project-details">
-                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
-                <ul class="project-detail-list">
+
+          <article class="experience-entry project-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2025</div>
+            <div class="experience-heading"><h3>Motorized Device for Assessing Upper-Limb Proprioception</h3></div>
+            <p class="experience-location">INSA Lyon · INSERM</p>
+            <p class="project-summary">Contributed to the design, construction, sizing, and structural verification of a motorized parallel robot in a multidisciplinary team of seven students.</p>
+            <details class="experience-details">
+                <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
+                <ul class="experience-detail-list">
                 <li>Designed a motorized parallel-robot prototype to assess upper-limb proprioception in sagittal and horizontal planes.</li>
                 <li>Contributed to the mechanical design of the robot, arm support, and measurement system while considering safety, ergonomics, precision, and manufacturability.</li>
                 <li>Worked on CAD, component sizing, material selection, and finite-element checks with a seven-student team and an external research client, from functional analysis to a physical prototype.</li>
                 </ul>
               </details>
-              <div class="project-tags" aria-label="Project skills"><span class="project-tag">Teamwork</span><span class="project-tag">CATIA V5</span><span class="project-tag">3DEXPERIENCE</span><span class="project-tag">Fabrication</span></div>
-            </div>
+            <div class="experience-tags" aria-label="Project skills"><span class="experience-tag">Teamwork</span><span class="experience-tag">CATIA V5</span><span class="experience-tag">3DEXPERIENCE</span><span class="experience-tag">Fabrication</span></div>
           </article>
-          <article class="project-card">
-            <div class="project-meta">
-              <span class="project-year">2024</span>
-              <span class="project-meta-separator" aria-hidden="true">·</span>
-              <span class="project-institution">INSA Lyon</span>
-            </div>
-            <div>
-              <h3>Solar Cooker Design</h3>
-              <p>Designed a solar cooker that concentrates sunlight with a parabolic reflector and follows the sun automatically, with manual tilt adjustment for seasonal positioning.</p>
-              <details class="project-details">
-                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
-                <ul class="project-detail-list">
+
+          <article class="experience-entry project-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2024</div>
+            <div class="experience-heading"><h3>Solar Cooker Design</h3></div>
+            <p class="experience-location">INSA Lyon</p>
+            <p class="project-summary">Designed a solar cooker that concentrates sunlight with a parabolic reflector and follows the sun automatically, with manual tilt adjustment for seasonal positioning.</p>
+            <details class="experience-details">
+                <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
+                <ul class="experience-detail-list">
                 <li>Designed for cooking where access to electricity is limited, concentrating sunlight reflected by a parabolic surface onto the cooking point.</li>
                 <li>Developed an automatic sun-tracking concept using an Arduino-controlled stepper motor and a 3.5 V solar panel, alongside manual tilt adjustment from 22° to 68°.</li>
                 <li>The design targets included about 2 m² of reflective area and four hours of autonomy; the CAD concept also considered a foldable reflector and adjustable pot support.</li>
                 </ul>
               </details>
-              <div class="project-tags" aria-label="Project skills"><span class="project-tag">Teamwork</span><span class="project-tag">3DEXPERIENCE</span><span class="project-tag">CATIA V5</span></div>
-            </div>
+            <div class="experience-tags" aria-label="Project skills"><span class="experience-tag">Teamwork</span><span class="experience-tag">3DEXPERIENCE</span><span class="experience-tag">CATIA V5</span></div>
           </article>
-          <article class="project-card">
-            <div class="project-meta">
-              <span class="project-year">2024</span>
-              <span class="project-meta-separator" aria-hidden="true">·</span>
-              <span class="project-institution">INSA Lyon</span>
-            </div>
-            <div>
-              <h3>Automated Ski Lift Wheel Rubber Replacement System</h3>
-              <p>Developed a mechanical concept to automate rubber replacement on ski-lift guide wheels, reducing manual hammering while keeping wheel handling operator-assisted.</p>
-              <details class="project-details">
-                <summary><span class="project-details-label--closed">View details</span><span class="project-details-label--open">Hide details</span></summary>
-                <ul class="project-detail-list">
+
+          <article class="experience-entry project-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="experience-date">2024</div>
+            <div class="experience-heading"><h3>Automated Ski Lift Wheel Rubber Replacement System</h3></div>
+            <p class="experience-location">INSA Lyon</p>
+            <p class="project-summary">Developed a mechanical concept to automate rubber replacement on ski-lift guide wheels, reducing manual hammering while keeping wheel handling operator-assisted.</p>
+            <details class="experience-details">
+                <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
+                <ul class="experience-detail-list">
                 <li>Addressed the labor-intensive replacement of rubber on ski-lift guide wheels, with the goal of reducing manual hammering.</li>
                 <li>Compared alternative concepts and developed a hydraulically actuated pressing system with a welded frame and a separate hydraulic power unit.</li>
                 <li>Created a parameterized CAD assembly for three wheel diameters. The device presses in the replacement rubber; an operator still removes the old rubber and handles wheel mounting.</li>
                 </ul>
               </details>
-              <div class="project-tags" aria-label="Project skills"><span class="project-tag">Teamwork</span><span class="project-tag">3DEXPERIENCE</span><span class="project-tag">CATIA V5</span></div>
-            </div>
+            <div class="experience-tags" aria-label="Project skills"><span class="experience-tag">Teamwork</span><span class="experience-tag">3DEXPERIENCE</span><span class="experience-tag">CATIA V5</span></div>
           </article>
         </div>
       </div>
@@ -853,7 +758,9 @@
           <section class="about-interest-group" aria-labelledby="about-volunteering-title">
             <h3 id="about-volunteering-title">Volunteering</h3>
             <ul class="about-interest-list">
-              <li>Volunteer work with Emmaüs Lyon (2026).</li>
+              <li>Completed 44 hours of volunteering in June–July 2026 in Villeurbanne, France.</li>
+              <li>Sorted, prepared, and organized donations, and welcomed donors and customers.</li>
+              <li>Strengthened my service mindset, adaptability, and teamwork.</li>
             </ul>
           </section>
           <section class="about-interest-group" aria-labelledby="about-sports-title">
