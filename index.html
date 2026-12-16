@@ -8,10 +8,10 @@
   <title>Felipe Becker — Mechanical Engineer</title>
   <script>
     (() => {
-      if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      try { if (sessionStorage.getItem("fb-intro-simulation")) return; sessionStorage.setItem("fb-intro-simulation","1"); } catch {}
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       document.documentElement.classList.add("intro-active");
-      setTimeout(() => document.documentElement.classList.remove("intro-active"), 2550);
+      // Failsafe: never leave the opening overlay visible if the script fails.
+      setTimeout(() => document.documentElement.classList.remove("intro-active","intro-running"), 5000);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -627,43 +627,40 @@ main > .section {
 }
 
 
-/* Unified animated simulation identity: fluids, structures and motion. */
+/* The opening animation runs on every load; the portfolio diagrams are static. */
 .brand-mark { width:64px; height:32px; }
-.hero-flow {
-  position:absolute; top:50%; left:-.7rem; right:auto; bottom:auto;
-  width:calc(44% + 12px); height:clamp(140px,18vw,226px);
-  transform:translateY(-56%); opacity:1; pointer-events:none;
+.hero-art {
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:clamp(.75rem,1.5vw,1.35rem); align-items:center; justify-items:center;
+  padding:1.6rem .6rem 2.05rem;
 }
+.hero-photo-button { width:100%; max-width:270px; justify-self:end; }
+.simulation-stack { display:grid; grid-template-columns:minmax(0,1fr); gap:.48rem; width:min(100%,205px); min-width:0; }
+.simulation-study { display:grid; gap:.12rem; justify-items:center; min-width:0; }
+.hero-study { display:block; width:100%; height:clamp(62px,6.05vw,92px); }
+.simulation-study span { font-size:.70rem; font-weight:750; color:#9edce4; line-height:1.2; }
 .flow-caption {
-  left:0; right:0; bottom:.4rem; display:flex; align-items:center; gap:.55rem;
-  font-size:.67rem; line-height:1.3; min-height:22px;
+  left:0; right:0; bottom:.4rem; text-align:center; font-size:.64rem; line-height:1.3; color:#b4cbd1;
 }
-.simulation-labels { display:flex; align-items:center; gap:.42rem; color:#7da3b1; white-space:nowrap; }
-.simulation-label { color:#b3cbd2; transition:color .2s; }
-.simulation-label.active { color:#8ee1e9; font-weight:800; }
-.simulation-note { margin-left:auto; color:#b4cbd1; white-space:nowrap; }
-.simulation-toggle { display:inline-grid; place-items:center; width:23px; height:23px; padding:3px; border:1px solid #4d7380; border-radius:4px; background:transparent; color:#d6edf0; cursor:pointer; flex:0 0 23px; }
-.simulation-toggle svg { width:13px; height:13px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; fill:none; }
-.simulation-toggle .sim-play-icon { display:none; }
-.simulation-toggle.paused .sim-pause-icon { display:none; }
-.simulation-toggle.paused .sim-play-icon { display:block; }
-.simulation-toggle:hover { border-color:var(--cyan); color:var(--cyan); }
-.intro-active .site-intro { animation:intro-exit .45s ease 2.05s both; }
+.intro-active .site-intro { animation:none; }
+.intro-active.intro-running .site-intro { animation:intro-exit .45s ease 2.05s both; }
 .intro-motion { width:min(88vw,570px); }
 .intro-sim { display:block; width:100%; height:clamp(78px,15vw,135px); }
 .intro-disciplines { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; gap:.5rem; font-size:clamp(.68rem,2vw,.86rem); color:#9edce4; font-weight:700; margin-top:.1rem; }
 .intro-name { margin:1.3rem 0 0; }
 @media(max-width:760px) {
-  .hero-flow { left:0; width:calc(43% + 8px); height:clamp(115px,30vw,185px); transform:translateY(-60%); }
+  .hero-art { padding:1rem .5rem 1.95rem; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+  .hero-photo-button { width:100%; max-width:250px; justify-self:center; }
+  .simulation-stack { justify-self:center; }
+  .hero-study { height:clamp(58px,13vw,90px); }
 }
 @media(max-width:560px) {
   .brand-mark { width:54px; }
-  .flow-caption { gap:.4rem; font-size:.62rem; }
-  .simulation-labels { gap:.3rem; }
-  .simulation-toggle { width:22px; height:22px;flex-basis:22px; }
-}
-@media(max-width:350px) {
-  .simulation-note { font-size:.56rem; white-space:normal; text-align:right; }
+  .hero-art { gap:.65rem; }
+  .hero-photo-button { width:100%; max-width:220px; }
+  .simulation-stack { gap:.36rem; }
+  .simulation-study span { font-size:.65rem; }
+  .flow-caption { font-size:.60rem; }
 }
 
 </style>
@@ -714,22 +711,15 @@ main > .section {
         </div>
         </div>
         <figure class="hero-art">
-          <canvas class="hero-flow" aria-hidden="true"></canvas>
+          <div class="simulation-stack" aria-label="Illustrative simulation models">
+            <div class="simulation-study"><canvas class="hero-study" data-study="0" width="240" height="154" aria-hidden="true"></canvas><span>CFD</span></div>
+            <div class="simulation-study"><canvas class="hero-study" data-study="1" width="240" height="154" aria-hidden="true"></canvas><span>FEA</span></div>
+            <div class="simulation-study"><canvas class="hero-study" data-study="2" width="240" height="154" aria-hidden="true"></canvas><span>Dynamics</span></div>
+          </div>
           <button class="hero-photo-button" type="button" aria-label="Enlarge portrait" aria-haspopup="dialog" aria-controls="portrait-dialog">
             <img class="hero-photo" src="felipe-becker.jpg" alt="" fetchpriority="high">
           </button>
-          <figcaption class="flow-caption">
-            <span class="simulation-labels" aria-label="Illustrative models: CFD, FEA and dynamics">
-              <span class="simulation-label active" data-mode="0">CFD</span><span aria-hidden="true">·</span>
-              <span class="simulation-label" data-mode="1">FEA</span><span aria-hidden="true">·</span>
-              <span class="simulation-label" data-mode="2">Dynamics</span>
-            </span>
-            <span class="simulation-note">Illustrative models</span>
-            <button class="simulation-toggle" type="button" aria-label="Pause simulation animation" title="Pause animation">
-              <svg class="sim-pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" /></svg>
-              <svg class="sim-play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5Z" /></svg>
-            </button>
-          </figcaption>
+          <figcaption class="flow-caption">Illustrative simulation models</figcaption>
         </figure>
       </div>
     </section>
@@ -1247,12 +1237,9 @@ main > .section {
       scenes[mode](ctx,t);ctx.restore();
     }
 
-    const heroFlow=document.querySelector(".hero-flow");
+    const studies=[...document.querySelectorAll(".hero-study")];
     const introCanvas=document.querySelector(".intro-sim");
     const brandCanvas=document.querySelector(".brand-mark");
-    const simulationToggle=document.querySelector(".simulation-toggle");
-    const labels=[...document.querySelectorAll(".simulation-label")];
-    const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
     function canvasFrame(canvas){
       if(!canvas)return null;
       const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return null;
@@ -1276,53 +1263,42 @@ main > .section {
       circle(ctx,51,11,1.3,null,0,palette.light);circle(ctx,55,6,1.3,null,0,palette.light);circle(ctx,64,15,1.3,null,0,palette.light);
       ctx.restore();
     }
-    let playing=!motionPreference.matches,heroVisible=true,heroTime=0,introTime=0,lastTime=0,pendingFrame=0,activeMode=-1;
-    const PERIOD=4.2;
-    function drawHero(){
-      const frame=canvasFrame(heroFlow);if(!frame)return;
-      const mode=Math.floor(heroTime/PERIOD)%3,offset=heroTime%PERIOD;
-      const blend=clamp((offset-(PERIOD-.65))/.65);
-      const next=(mode+1)%3;
-      drawScene(frame.ctx,mode,heroTime,0,0,frame.w,frame.h,1-blend);
-      if(blend>0)drawScene(frame.ctx,next,heroTime,0,0,frame.w,frame.h,blend);
-      const labelMode=blend>.5?next:mode;
-      if(labelMode!==activeMode){activeMode=labelMode;labels.forEach((el,i)=>el.classList.toggle("active",i===labelMode));}
+    // Each of the three hero canvases is drawn only once (and redrawn on
+    // resize to retain sharpness). No animation runs after the opening.
+    const staticTimes=[1.15,1.2,.85];
+    function drawStaticStudies(){
+      studies.forEach((canvas,i)=>{
+        const frame=canvasFrame(canvas);if(!frame)return;
+        drawScene(frame.ctx,i,staticTimes[i],0,0,frame.w,frame.h);
+      });
     }
+    let introTime=0,introStart=null,introFrameId=0;
+    const introActive=()=>document.documentElement.classList.contains("intro-active");
     function drawIntro(){
       const frame=canvasFrame(introCanvas);if(!frame)return;
       const panel=frame.w/3;
-      for(let i=0;i<3;i++)drawScene(frame.ctx,i,introTime, i*panel+2,0,panel-4,frame.h,clamp((introTime+.18-i*.18)/.5));
+      for(let i=0;i<3;i++)drawScene(frame.ctx,i,introTime,i*panel+2,0,panel-4,frame.h,clamp((introTime+.18-i*.18)/.5));
     }
-    function schedule(){
-      if(!pendingFrame)pendingFrame=requestAnimationFrame(frame);
+    function stepIntro(timestamp){
+      if(!introActive())return;
+      if(introStart===null)introStart=timestamp;
+      introTime=(timestamp-introStart)/1000;
+      drawIntro();
+      if(introTime<2.55)introFrameId=requestAnimationFrame(stepIntro);
     }
-    function frame(timestamp){
-      pendingFrame=0;
-      const dt=lastTime?Math.min((timestamp-lastTime)/1000,.05):0;
-      lastTime=timestamp;
-      const introActive=document.documentElement.classList.contains("intro-active");
-      if(introActive){introTime+=dt;drawIntro();}
-      if(playing&&heroVisible&&!document.hidden){heroTime+=dt;drawHero();}
-      if(introActive||(playing&&heroVisible&&!document.hidden))schedule();
-      else lastTime=0;
-    }
-    function updateToggle(){
-      simulationToggle.classList.toggle("paused",!playing);
-      simulationToggle.setAttribute("aria-label",playing?"Pause simulation animation":"Play simulation animation");
-      simulationToggle.title=playing?"Pause animation":"Play animation";
-    }
-    simulationToggle.addEventListener("click",()=>{playing=!playing;updateToggle();lastTime=0;if(playing)schedule();});
-    motionPreference.addEventListener("change",event=>{playing=!event.matches;updateToggle();if(playing)schedule();});
-    document.addEventListener("visibilitychange",()=>{lastTime=0;if(!document.hidden)schedule();});
-    if("IntersectionObserver" in window){
-      const observer=new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;lastTime=0;if(heroVisible){drawHero();schedule();}},{threshold:.05});
-      observer.observe(heroFlow);
-    }
-    const redraw=()=>{drawBrand();drawHero();if(document.documentElement.classList.contains("intro-active"))drawIntro();};
+    const redraw=()=>{drawBrand();drawStaticStudies();if(introActive())drawIntro();};
     if("ResizeObserver" in window){
-      const observer=new ResizeObserver(redraw);[brandCanvas,heroFlow,introCanvas].forEach(el=>{if(el)observer.observe(el);});
+      const observer=new ResizeObserver(redraw);[brandCanvas,...studies,introCanvas].forEach(el=>{if(el)observer.observe(el);});
     }else window.addEventListener("resize",redraw);
-    updateToggle();redraw();schedule();
+    redraw();
+    if(introActive()){
+      document.documentElement.classList.add("intro-running");
+      introFrameId=requestAnimationFrame(stepIntro);
+      setTimeout(()=>{
+        cancelAnimationFrame(introFrameId);
+        document.documentElement.classList.remove("intro-active","intro-running");
+      },2550);
+    }
 
     const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
