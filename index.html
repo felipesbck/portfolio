@@ -542,6 +542,84 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 }
 @media(prefers-reduced-motion:reduce) { .site-intro,.intro-active .site-intro { display:none!important; } }
 
+
+/* Unified engineering palette and project-specific technical line icons. */
+main > .section {
+  --color-background:#0d2d3d;
+  --color-surface:#123748;
+  --color-text:#f2f7f8;
+  --color-muted:#c1d4da;
+  --color-border:#345766;
+  --color-blue:#83dbe4;
+  --color-blue-dark:#a7e4eb;
+  color:var(--color-text);
+  border-top:1px solid #2a4b5b;
+}
+#now { background:#0d2d3d; }
+#education { background:#112f3f; }
+#experience { background:#0d2d3d; }
+#projects { background:#112f3f; }
+#about-me { background:#0a2432; }
+main > .section .section-heading { border-color:#365766; }
+main > .section .section-kicker { color:var(--cyan); }
+main > .section .section-note, main > .section .degree-kicker { color:#bbd0d7; }
+main > .section h2 { color:#f4f9fa; }
+#now .now-summary,#projects .project-summary { color:#c4d6dc; }
+main > .section .timeline-dot { background:var(--cyan); border-color:#0f3040; box-shadow:0 0 0 1.5px #72cbd7; }
+main > .section .experience-timeline::before,main > .section .education-timeline::before { background:#466e7d; }
+main > .section .experience-date,main > .section .education-date { color:#83dbe4; }
+main > .section .experience-heading h3,main > .section .education-heading h3 { color:#f0f7f8; }
+main > .section .experience-details summary,main > .section .education-details summary { color:#83dbe4; }
+main > .section .experience-details summary::after,main > .section .education-details summary::after { border-color:#4a7181; }
+main > .section .experience-details summary:hover,main > .section .education-details summary:hover { color:#daeff2; }
+#experience .experience-detail-list,#projects .experience-detail-list,#education .education-coursework { background:#173c4d; border-left-color:#72d3de; color:#c7dce1; }
+#experience .experience-detail-list a { color:#a1e6ee; }
+#education .degree-banner { background:#173c4d; border-left-color:#72d3de; }
+#education .country-chip { background:#0d2b3b; color:#e8f2f4; border-color:#456877; }
+#education .education-tags span,#experience .experience-tag,#projects .experience-tag {
+  color:#d4edf0; background:#163d4d; border:1px solid #3b6273;
+}
+#education .education-logo,#experience .experience-logo {
+  filter:grayscale(1) invert(1) brightness(1.3) contrast(1.15);
+  mix-blend-mode:screen;
+}
+#experience .experience-logo--formula { filter:none; mix-blend-mode:normal; }
+#education .previous-education { border-color:#345766; }
+#projects .project-timeline { border-top-color:#3b5c6b; }
+#projects .project-entry {
+  grid-template-columns:minmax(138px,.19fr) minmax(0,1fr);
+  gap:.25rem clamp(1.25rem,3vw,2.7rem);
+  padding:1.55rem 0 1.7rem;
+  border-color:#385968;
+  align-items:start;
+}
+#projects .project-aside { grid-column:1; grid-row:1 / span 4; display:grid; justify-items:start; gap:.55rem; }
+#projects .project-aside .project-meta {
+  display:block; color:#b8cfd6; font-size:inherit; letter-spacing:normal; text-transform:none;
+}
+#projects .project-aside .experience-date { display:block; margin:0; font-size:.78rem; }
+#projects .project-aside .experience-location { display:block; margin:.18rem 0 0; color:#b8cfd6; font-size:.74rem; font-weight:500; }
+#projects .project-icon {
+  display:block; width:112px; max-width:100%; height:78px; overflow:visible;
+  fill:none; stroke:#dceef1; stroke-width:1.65; stroke-linejoin:round; stroke-linecap:round;
+}
+#projects .project-icon .icon-object { fill:none; stroke:#dceef1; }
+#projects .project-icon .icon-solid { fill:#112f3f; }
+#projects .project-icon .icon-object > path.icon-detail { stroke:#83dbe4; stroke-width:1.15; fill:none; }
+#projects .project-icon .icon-flow { stroke:#78d6e2; stroke-width:1.25; fill:none; }
+#projects .project-icon .icon-guide { stroke:#6996a4; stroke-width:.8; opacity:.65; fill:none; }
+#projects .project-entry .experience-heading { grid-column:2; grid-row:1; }
+#projects .project-summary { grid-column:2; grid-row:2; margin-top:.3rem; }
+#projects .experience-details { grid-column:2; grid-row:3; }
+#projects .experience-tags { grid-column:2; grid-row:4; }
+@media(max-width:560px) {
+  #projects .project-entry { grid-template-columns:minmax(0,1fr); row-gap:.5rem; }
+  #projects .project-aside { grid-column:1; grid-row:auto; grid-template-columns:90px minmax(0,1fr); gap:.75rem; align-items:center; }
+  #projects .project-icon { width:90px; height:63px; }
+  #projects .project-entry .experience-heading,#projects .project-summary,#projects .experience-details,#projects .experience-tags { grid-column:1;grid-row:auto; }
+  #projects .project-summary { margin-top:0; }
+}
+
 </style>
 </head>
 <body>
@@ -590,13 +668,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
           </button>
           <figcaption class="flow-caption">Illustrative potential flow · Joukowski airfoil</figcaption>
         </figure>
-      </div>
-    </section>
-    <section class="impact-strip" aria-label="Selected engineering results and publication">
-      <div class="wrap impact-grid">
-        <article class="impact-item"><p class="impact-value">−8.95%</p><p class="impact-label">SCx reduction between evaluated train-roof designs · ALTEN</p></article>
-        <article class="impact-item"><p class="impact-value">≤3 °C</p><p class="impact-label">Temperature discrepancy in pump thermal validation · NUEM</p></article>
-        <article class="impact-item"><p class="impact-value">IEEE</p><p class="impact-label"><a href="https://doi.org/10.1109/JSEN.2026.3687156" target="_blank" rel="noopener noreferrer">Co-authored research published in IEEE Sensors Journal</a> · 2026</p></article>
       </div>
     </section>
 
@@ -828,9 +899,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
         <div class="experience-timeline project-timeline">
           <article class="experience-entry project-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2026</div>
+            <div class="project-aside"><svg class="project-icon" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g class="icon-guide"><path d="M4 18H112 M4 75H112" stroke-dasharray="3 4"/></g>
+<g class="icon-flow"><path d="M3 33C22 33 24 23 43 20S71 18 87 24 104 33 117 33"/><path d="M3 41C17 41 20 30 31 29S54 34 64 27 83 27 95 34 109 41 117 41"/><path d="M3 53C18 53 19 43 33 43S46 55 60 48 78 38 90 44 107 53 117 53"/><path d="M3 65C19 65 28 60 44 60S69 56 85 59 100 65 117 65"/></g>
+<g class="icon-object"><path class="icon-solid" d="M19 51 31 44 44 48V69L31 76 19 72Z"/><path d="M31 44V57L44 48M19 51 31 57V76"/><path class="icon-solid" d="M48 35 61 28 74 32V66L61 73 48 69Z"/><path d="M61 28V41L74 32M48 35 61 41V73"/><path class="icon-solid" d="M79 52 91 45 104 49V70L91 77 79 73Z"/><path d="M91 45V58L104 49M79 52 91 58V77"/><path d="M23 61H27M35 62H40M52 46H57M65 48H70M52 56H57M65 58H70M83 62H87M95 63H100" class="icon-detail"/></g><path class="icon-flow" d="m109 33 5-2-4-3"/></svg><div class="project-meta"><div class="experience-date">2026</div><p class="experience-location">INSA Lyon · LMFA</p></div></div>
             <div class="experience-heading"><h3>Progressive Obstacle Representation in Urban Atmospheric Flow Simulation</h3></div>
-            <p class="experience-location">INSA Lyon · LMFA</p>
+            
             <p class="project-summary">Developed a CFD methodology to represent urban obstacles through a gradual porous-media approach. Gaussian filtering and resistance forces were assessed in a simplified 2D case and implemented in ANSYS Fluent.</p>
             <details class="experience-details">
                 <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
@@ -845,9 +918,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 
           <article class="experience-entry project-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2024</div>
+            <div class="project-aside"><svg class="project-icon" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g class="icon-guide"><path d="M12 76H110M21 11V77" stroke-dasharray="3 4"/></g>
+<g class="icon-object"><path d="M20 68H100V75H20Z"/><path d="M33 67V58H49V67"/><path d="M40 61 60 30 67 33 50 61Z"/><path d="m51 10 10-4 13 27-10 5Z"/><path d="m57 14 5-2m-2 8 5-2m-2 8 5-2" class="icon-detail"/><circle cx="44" cy="61" r="5"/><circle cx="61" cy="34" r="3"/><path d="M64 37 84 49"/><path d="M63 39 82 52"/><path d="M82 46H103V56H82Z"/><path d="M92 46V39M92 56V66"/><circle cx="84" cy="50" r="2.7"/></g><g class="icon-flow"><path d="M26 33A31 31 0 0 1 39 15"/><path d="m31 15 8 0-4 7"/></g></svg><div class="project-meta"><div class="experience-date">2024</div><p class="experience-location">UTFPR · Formula UTFPR</p></div></div>
             <div class="experience-heading"><h3>Kinematic and Kinetic Analysis of a Formula Student Pedal Mechanism</h3></div>
-            <p class="experience-location">UTFPR · Formula UTFPR</p>
+            
             <p class="project-summary">Designed and analyzed the Formula UTFPR accelerator pedal mechanism using SolidWorks and MATLAB, examining its motion, force transmission, and dynamic behavior.</p>
             <details class="experience-details">
                 <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
@@ -862,9 +936,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 
           <article class="experience-entry project-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2024</div>
+            <div class="project-aside"><svg class="project-icon" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g class="icon-guide"><path d="M60 5V78M18 24H103M18 60H103" stroke-dasharray="3 3"/></g>
+<g class="icon-object"><path d="M50 10H70L74 24 68 36 68 60 80 67 79 74H41L40 67 52 60 52 36 46 24Z"/><path d="M54 41Q60 34 66 41V55Q60 60 54 55Z"/><path d="M43 17H77V23H43Z M38 65H82V72H38Z"/><path d="M47 26 30 23M73 26 90 23M52 57 33 62M68 57 87 62"/><rect x="22" y="13" width="12" height="22" rx="2" transform="rotate(-9 28 24)"/><rect x="86" y="13" width="12" height="22" rx="2" transform="rotate(9 92 24)"/><rect x="24" y="50" width="12" height="25" rx="2"/><rect x="84" y="50" width="12" height="25" rx="2"/></g>
+<g class="icon-flow"><path d="M28 5V43M92 5V43" stroke-dasharray="3 3"/><path d="m24 6 7 35m65-35-7 35"/><path d="M22 8Q25 6 28 9M92 9Q95 6 98 8"/><path d="M16 43H34m52 0h18"/></g></svg><div class="project-meta"><div class="experience-date">2024</div><p class="experience-location">INSA Lyon · INSA Racing Team</p></div></div>
             <div class="experience-heading"><h3>Wheel Alignment Measurement Rig for a Formula Student Car</h3></div>
-            <p class="experience-location">INSA Lyon · INSA Racing Team</p>
+            
             <p class="project-summary">Designed and structurally simulated a rig for measuring toe and camber, translating Formula Student vehicle requirements into mechanical specifications.</p>
             <details class="experience-details">
                 <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
@@ -879,9 +955,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 
           <article class="experience-entry project-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2026</div>
+            <div class="project-aside"><svg class="project-icon" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g class="icon-guide"><path d="M6 44H114" stroke-dasharray="3 4"/></g>
+<g class="icon-flow"><path d="M4 15C36 14 55 9 81 17S105 24 117 23"/><path d="M4 23C27 23 42 15 65 20S96 32 117 34"/><path d="M4 32C24 32 35 22 56 24S88 39 117 44"/><path d="M4 54C24 54 38 61 62 57S97 63 117 68"/><path d="M4 65C35 66 50 73 76 70S104 74 117 76"/></g>
+<g class="icon-object"><path class="icon-solid" d="M11 44C17 30 39 28 57 31 73 34 85 41 94 47 74 46 41 50 20 49 15 49 11 47 11 44Z"/><path class="icon-solid" d="M93 50Q104 51 114 63L107 66 90 54Z"/><path d="M21 44Q47 39 75 44" class="icon-detail"/><circle cx="90" cy="48" r="2.4"/></g><path class="icon-flow" d="m109 23 5 0-3-3m-2 45 5 1-3-4"/></svg><div class="project-meta"><div class="experience-date">2026</div><p class="experience-location">INSA Lyon · EURAVIA Lyon</p></div></div>
             <div class="experience-heading"><h3>Fuselage and Flap Simulation</h3></div>
-            <p class="experience-location">INSA Lyon · EURAVIA Lyon</p>
+            
             <p class="project-summary">Built CFD models to analyze lift and drag, then evaluated how fuselage and flap geometry influenced aerodynamic performance.</p>
             <details class="experience-details">
                 <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
@@ -896,9 +974,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 
           <article class="experience-entry project-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2025</div>
+            <div class="project-aside"><svg class="project-icon" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g class="icon-guide"><path d="M7 76H113M66 25H115" stroke-dasharray="3 4"/></g>
+<g class="icon-object"><circle cx="33" cy="15" r="8"/><path d="M29 23 26 28 20 31 17 50 34 56 45 55 46 75H52L54 52 42 46 35 44 36 31"/><path d="M33 29 44 39 62 39 62 44 42 46 30 36" /><path d="M62 39H70Q75 39 74 43L67 46 62 44"/><path d="M12 49 16 60H47M17 60V76M44 60V76"/><path d="M69 49H109V55H69Z M77 55V76M102 55V76"/><circle cx="94" cy="41" r="7"/><path d="M94 41 77 29 72 40M94 41 100 49"/></g><g class="icon-flow"><path d="M70 23A20 20 0 0 1 88 33" stroke-dasharray="3 3"/><path d="m83 32 5 1-1-5"/></g></svg><div class="project-meta"><div class="experience-date">2025</div><p class="experience-location">INSA Lyon · INSERM</p></div></div>
             <div class="experience-heading"><h3>Motorized Device for Assessing Upper-Limb Proprioception</h3></div>
-            <p class="experience-location">INSA Lyon · INSERM</p>
+            
             <p class="project-summary">Contributed to the design, construction, sizing, and structural verification of a motorized parallel robot in a multidisciplinary team of seven students.</p>
             <details class="experience-details">
                 <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
@@ -913,9 +992,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 
           <article class="experience-entry project-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2024</div>
+            <div class="project-aside"><svg class="project-icon" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g class="icon-guide"><path d="M4 77H116M59 28V69" stroke-dasharray="3 4"/></g>
+<g class="icon-flow"><circle cx="18" cy="15" r="7"/><path d="M18 3V0M18 30V26M6 15H2M33 15H29M9 6 6 3M27 6 30 3M9 24 6 27M27 24 30 27"/><path d="m24 26 12 23m3-27 13 26m3-30 13 28" stroke-dasharray="4 3"/><path d="M32 54 57 35M51 66 59 35M78 60 63 35M94 48 64 34" stroke-dasharray="2 3"/></g>
+<g class="icon-object"><path class="icon-solid" d="M22 44Q60 86 100 42 93 68 63 71 37 73 22 44Z"/><path d="M22 44Q61 71 100 42" class="icon-detail"/><path d="M59 70V77M47 77H72M29 51 54 37M92 51 68 37"/><path d="M53 29H69L67 39H55Z"/><path d="M52 29H70M56 26H67M59 26V23H64V26M53 33H50M69 33H72"/></g><g class="icon-flow"><path d="M57 20c-4-3 4-5 0-8m5 7c-3-3 5-4 1-8m5 10c-3-3 4-4 1-8"/></g></svg><div class="project-meta"><div class="experience-date">2024</div><p class="experience-location">INSA Lyon</p></div></div>
             <div class="experience-heading"><h3>Solar Cooker Design</h3></div>
-            <p class="experience-location">INSA Lyon</p>
+            
             <p class="project-summary">Designed a solar cooker that concentrates sunlight with a parabolic reflector and follows the sun automatically, with manual tilt adjustment for seasonal positioning.</p>
             <details class="experience-details">
                 <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
@@ -930,9 +1011,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #
 
           <article class="experience-entry project-entry">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="experience-date">2024</div>
+            <div class="project-aside"><svg class="project-icon" viewBox="0 0 120 84" aria-hidden="true" focusable="false"><g class="icon-guide"><path d="M60 4V79M14 42H108" stroke-dasharray="3 4"/></g>
+<g class="icon-object"><circle cx="56" cy="42" r="29"/><circle cx="56" cy="42" r="24"/><circle cx="56" cy="42" r="9"/><circle cx="56" cy="42" r="3"/><path d="M48 34 45 22M64 34 73 27M65 48 77 53M53 51 49 65M47 43 34 42"/><circle cx="48" cy="21" r="2" class="icon-detail"/><circle cx="75" cy="29" r="2" class="icon-detail"/><circle cx="75" cy="56" r="2" class="icon-detail"/><circle cx="46" cy="64" r="2" class="icon-detail"/><circle cx="34" cy="42" r="2" class="icon-detail"/><path d="M89 30H110V54H89Z M98 30V19M98 54V65"/><path d="M89 38H81V46H89"/></g>
+<g class="icon-flow"><path d="M28 19A36 36 0 0 1 80 15"/><path d="m74 15 6 0-3-6M104 42H85"/><path d="m90 39-5 3 5 3"/></g></svg><div class="project-meta"><div class="experience-date">2024</div><p class="experience-location">INSA Lyon</p></div></div>
             <div class="experience-heading"><h3>Automated Ski Lift Wheel Rubber Replacement System</h3></div>
-            <p class="experience-location">INSA Lyon</p>
+            
             <p class="project-summary">Developed a mechanical concept to automate rubber replacement on ski-lift guide wheels, reducing manual hammering while keeping wheel handling operator-assisted.</p>
             <details class="experience-details">
                 <summary><span class="experience-details-label--closed">View details</span><span class="experience-details-label--open">Hide details</span></summary>
