@@ -632,7 +632,7 @@ main > .section {
 .hero-art {
   grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
   gap:clamp(.75rem,1.5vw,1.35rem); align-items:center; justify-items:center;
-  padding:1.6rem .6rem 2.05rem;
+  padding:1.6rem .6rem;
 }
 .hero-photo-button { width:100%; max-width:270px; justify-self:end; }
 .simulation-stack { display:grid; grid-template-columns:minmax(0,1fr); gap:.48rem; width:min(100%,205px); min-width:0; }
@@ -649,7 +649,7 @@ main > .section {
 .intro-disciplines { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; gap:.5rem; font-size:clamp(.68rem,2vw,.86rem); color:#9edce4; font-weight:700; margin-top:.1rem; }
 .intro-name { margin:1.3rem 0 0; }
 @media(max-width:760px) {
-  .hero-art { padding:1rem .5rem 1.95rem; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+  .hero-art { padding:1rem .5rem; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
   .hero-photo-button { width:100%; max-width:250px; justify-self:center; }
   .simulation-stack { justify-self:center; }
   .hero-study { height:clamp(58px,13vw,90px); }
@@ -676,7 +676,7 @@ main > .section {
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top"><canvas class="brand-mark" width="64" height="32" aria-hidden="true"></canvas><span>Felipe Becker</span></a>
+      <a class="brand" href="#top">Felipe Becker</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <div class="nav-links" id="nav-links">
         <a href="#now">Now</a>
@@ -719,7 +719,6 @@ main > .section {
           <button class="hero-photo-button" type="button" aria-label="Enlarge portrait" aria-haspopup="dialog" aria-controls="portrait-dialog">
             <img class="hero-photo" src="felipe-becker.jpg" alt="" fetchpriority="high">
           </button>
-          <figcaption class="flow-caption">Illustrative simulation models</figcaption>
         </figure>
       </div>
     </section>
@@ -1239,7 +1238,6 @@ main > .section {
 
     const studies=[...document.querySelectorAll(".hero-study")];
     const introCanvas=document.querySelector(".intro-sim");
-    const brandCanvas=document.querySelector(".brand-mark");
     function canvasFrame(canvas){
       if(!canvas)return null;
       const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return null;
@@ -1250,18 +1248,6 @@ main > .section {
       if(!ctx)return null;
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);
       return {ctx,w:r.width,h:r.height};
-    }
-    function drawBrand(){
-      const frame=canvasFrame(brandCanvas);if(!frame)return;
-      const {ctx,w,h}=frame;
-      ctx.save();ctx.translate(0,(h-w/3)/2);ctx.scale(w/66,w/66);ctx.lineCap="round";ctx.lineJoin="round";
-      // The three symbols are intentionally simple enough to be read at logo scale.
-      for(const dy of [0,4,8])drawPath(ctx,[[1,6+dy],[5,6+dy],[9,3+dy],[15,3+dy],[20,6+dy]],palette.cyan,1.15);
-      drawPath(ctx,[[24,5],[42,5],[42,16],[24,16],[24,5],[33,16],[42,5]],palette.light,1.15);
-      drawPath(ctx,[[24,10.5],[42,10.5]],palette.cyan,.8);
-      circle(ctx,51,11,7,palette.cyan,1.0);drawPath(ctx,[[51,11],[55,6],[64,15]],palette.light,1.4);
-      circle(ctx,51,11,1.3,null,0,palette.light);circle(ctx,55,6,1.3,null,0,palette.light);circle(ctx,64,15,1.3,null,0,palette.light);
-      ctx.restore();
     }
     // Each of the three hero canvases is drawn only once (and redrawn on
     // resize to retain sharpness). No animation runs after the opening.
@@ -1286,9 +1272,9 @@ main > .section {
       drawIntro();
       if(introTime<2.55)introFrameId=requestAnimationFrame(stepIntro);
     }
-    const redraw=()=>{drawBrand();drawStaticStudies();if(introActive())drawIntro();};
+    const redraw=()=>{drawStaticStudies();if(introActive())drawIntro();};
     if("ResizeObserver" in window){
-      const observer=new ResizeObserver(redraw);[brandCanvas,...studies,introCanvas].forEach(el=>{if(el)observer.observe(el);});
+      const observer=new ResizeObserver(redraw);[...studies,introCanvas].forEach(el=>{if(el)observer.observe(el);});
     }else window.addEventListener("resize",redraw);
     redraw();
     if(introActive()){
