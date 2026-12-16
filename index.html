@@ -4,8 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Felipe Becker — Mechanical Engineer focused on numerical simulation and mechanical design.">
-  <meta name="theme-color" content="#f1f3f5">
+  <meta name="theme-color" content="#0a2432">
   <title>Felipe Becker — Mechanical Engineer</title>
+  <script>
+    (() => {
+      if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      try { if (sessionStorage.getItem("fb-intro")) return; sessionStorage.setItem("fb-intro","1"); } catch {}
+      document.documentElement.classList.add("intro-active");
+      setTimeout(() => document.documentElement.classList.remove("intro-active"), 1650);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
   <style>
     /* Change this palette block to update the site's colors. */
     :root {
@@ -385,13 +396,160 @@
       }
     }
 
+
+/* Engineering identity — navy, technical grid, cyan transient-flow accents. */
+:root {
+  --color-background:#edf0f2; --color-surface:#fff; --color-text:#132936;
+  --color-muted:#4e626e; --color-border:#d6dfe3; --color-blue:#176e83;
+  --color-blue-dark:#103e52; --content-width:1180px;
+  --font-serif:var(--font-sans);
+  --font-sans: "Manrope", Inter, ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ink:#0a2432; --cyan:#72d3de; --paper:#f7f8f7;
+}
+body { background:var(--paper); }
+.site-header { background:#0a2432; border-bottom:1px solid rgba(171,210,219,.18); backdrop-filter:none; }
+.nav { min-height:78px; }
+.brand { display:flex; align-items:center; gap:.65rem; color:#f7fafa; letter-spacing:0; font-size:1rem; font-weight:750; }
+.brand-mark { width:55px; height:32px; display:block; }
+.nav-links a { color:#b9ccd3; font-size:.88rem; font-weight:650; }
+.nav-links a:hover, .nav-links a:focus-visible { color:var(--cyan); }
+.menu-toggle { border-color:#46616d; color:white; border-radius:5px; }
+.hero {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse at 88% 34%,#16495b 0%,#0d2d3d 42%,#0a2432 78%);
+  color:#f7fafb; padding:clamp(4.2rem,8vw,7.2rem) 0 clamp(4.6rem,7vw,6.3rem);
+}
+.hero::before {
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.22;
+  background-image:linear-gradient(rgba(113,211,222,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(113,211,222,.12) 1px,transparent 1px);
+  background-size:52px 52px; mask-image:linear-gradient(90deg,transparent,#000 63%);
+}
+.hero-inner { max-width:none; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr); gap:clamp(2rem,5vw,4.5rem); align-items:center; }
+.hero-content { position:relative; z-index:1; }
+.hero-title-row { display:block; }
+.hero h1 { margin:0 0 1.25rem; font-size:clamp(3.4rem,7.1vw,6.5rem); font-weight:700; line-height:.99; letter-spacing:-.065em; }
+.hero h1 span { display:block; color:var(--cyan); }
+.hero .role { max-width:620px; color:#e6f0f2; font-weight:650; font-size:clamp(1rem,1.7vw,1.28rem); line-height:1.5; letter-spacing:-.02em; }
+.hero .hero-copy { color:#b9ccd3; font-size:.98rem; line-height:1.75; max-width:590px; margin-top:1rem; }
+.hero-contact-links { margin-top:1.7rem; gap:.55rem; }
+.hero-contact-link { color:#e7f2f3; background:transparent; border-color:#47616d; border-radius:5px; padding:.72rem .9rem; font-size:.76rem; }
+.hero-contact-link svg { color:var(--cyan); width:17px;height:17px; }
+.hero-contact-link:hover,.hero-contact-link:focus-visible { background:#173f4e; color:#fff; border-color:var(--cyan); box-shadow:none; }
+.hero-contact-link--cv { background:var(--cyan); border-color:var(--cyan); color:#0a2432; }
+.hero-contact-link--cv svg { color:#0a2432; }
+.hero-contact-link--cv:hover,.hero-contact-link--cv:focus-visible { background:#a1e5eb; color:#0a2432; border-color:#a1e5eb; }
+.hero-art { margin:0; position:relative; display:grid; place-items:center end; min-width:0; padding:2rem .6rem 2.65rem; }
+.hero-flow { position:absolute; inset:-50px -45px -20px; width:calc(100% + 90px);height:calc(100% + 70px); pointer-events:none; opacity:.72; }
+.hero-art::after { content:""; position:absolute; inset:0; border-top:1px solid #4a8190; border-bottom:1px solid #4a8190; opacity:.55; pointer-events:none; }
+.hero-photo-button { position:relative; z-index:1; width:min(60%,270px); margin:0; padding:0; transform:none; border-radius:5px; background:#103e52; box-shadow:0 18px 60px #061b26b3; }
+.hero-photo { aspect-ratio:4/5; object-position:center 39%; border-radius:5px; border:1px solid #7898a4; box-shadow:none; }
+.hero-photo-button:focus-visible { outline-color:var(--cyan); }
+.flow-caption { position:absolute; bottom:.5rem; right:0; z-index:1; margin:0; color:#c5dce1; font-size:.65rem; font-weight:600; letter-spacing:.015em; }
+.impact-strip { background:#103e52; color:white; }
+.impact-grid { display:grid; grid-template-columns:1fr 1fr 1fr; }
+.impact-item { padding:1.45rem 1.5rem 1.5rem; min-width:0; border-left:1px solid #42616f; }
+.impact-item:first-child { padding-left:0; border-left:0; }
+.impact-value { color:var(--cyan); font-size:clamp(1.55rem,3vw,2.3rem); font-weight:750; line-height:1.05; letter-spacing:-.045em; margin:0 0 .35rem; }
+.impact-label { margin:0; font-size:.79rem; color:#d0e1e5; line-height:1.5; }
+.impact-label a { color:inherit; text-underline-offset:3px; }
+.section { padding:clamp(3.6rem,7vw,6.1rem) 0; }
+.section-heading { border-bottom:1px solid var(--color-border); padding-bottom:1.45rem; margin-bottom:2.25rem; }
+.section-kicker { letter-spacing:.08em;font-weight:750;font-size:.72rem; }
+h2 { font-weight:700; font-size:clamp(2.3rem,4.4vw,3.65rem); letter-spacing:-.052em; line-height:1.08; }
+.section-note { font-size:.91rem; }
+#now .experience-timeline, #education .education-timeline, #experience .experience-timeline { max-width:100%; }
+#now .experience-entry { padding-bottom:1.55rem; }
+#now .experience-entry:last-child { padding-bottom:0; }
+#education { background:#edf1f2; }
+#experience { background:#fff; }
+#projects { background:#edf1f2; }
+.degree-banner { border:0; border-left:3px solid var(--color-blue); background:#fff; padding:1.25rem 1.4rem; }
+.degree-banner h3 { font-weight:700; font-size:1.28rem; line-height:1.4; }
+.country-chip { border-radius:5px!important; }
+.education-entry,.experience-entry { padding-bottom:1.65rem; }
+.timeline-dot { left:5px; width:16px;height:16px; border:3px solid var(--color-surface); box-shadow:0 0 0 1.5px var(--color-blue); background:var(--color-blue); top:6px; }
+.education-timeline::before,.experience-timeline::before { width:1px; background:#adc1ca; }
+.education-heading,.experience-heading { gap:1.25rem; }
+.education-logo,.experience-logo { width:145px; max-height:48px; object-position:center; }
+.education-logo { mix-blend-mode:multiply; }
+.experience-logo--alten { width:145px; max-height:48px; }
+.experience-logo--formula { width:145px; max-height:48px; }
+.item-content h3,.education-heading h3,.experience-heading h3 { font-weight:750; line-height:1.35; font-size:1.08rem; }
+.experience-details summary,.education-details summary { font-size:.79rem; font-weight:750; }
+.experience-details summary::after,.education-details summary::after { border-radius:3px; border-color:#abc4cf; }
+.education-coursework,.experience-detail-list { background:#f7f9fa; border-left:2px solid var(--color-blue); }
+#education .education-coursework,#projects .experience-detail-list { background:#fff; }
+.education-tags span,#experience .experience-tag,#projects .experience-tag { border-radius:4px; background:#e9f0f2; border-color:#d6e2e6; color:#244d5b; }
+#projects .project-timeline { border-top:1px solid #b8cbd2; padding-left:0; }
+#projects .project-timeline::before,#projects .timeline-dot { display:none; }
+#projects .project-entry { display:grid; grid-template-columns:minmax(130px,.23fr) minmax(0,1fr); column-gap:clamp(.8rem,3vw,2rem); padding:1.45rem 0 1.65rem; border-bottom:1px solid #c6d5da; }
+#projects .project-entry .experience-date { grid-column:1; grid-row:1; margin:.15rem 0; font-variant-numeric:tabular-nums; }
+#projects .project-entry .experience-heading { grid-column:2; min-height:0; }
+#projects .project-entry .experience-heading h3 { font-size:clamp(1rem,2vw,1.26rem); letter-spacing:-.025em; }
+#projects .project-entry .experience-location { grid-column:1; grid-row:2 / span 4; align-self:start; margin:.5rem 0 0; font-size:.76rem; }
+#projects .project-summary,#projects .experience-details,#projects .experience-tags { grid-column:2; }
+#projects .project-summary { max-width:850px; font-size:.9rem; }
+#projects .experience-details { margin-top:.55rem; }
+.about-me { background:#0a2432; }
+.about-me .section-heading { border-color:#385360; }
+.about-me .section-kicker,.about-interest-group h3 { color:var(--cyan); }
+footer { background:#071d29; color:#bacbd1; border-color:#354d59; }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid #43a7bc; outline-offset:4px; }
+.site-intro { display:none; }
+.intro-active .site-intro { display:grid; place-content:center; justify-items:center; position:fixed; inset:0; z-index:100; background:#0a2432; color:#f4fafb; animation:intro-exit .44s ease 1.15s both; pointer-events:none; }
+.intro-mark { width:230px;height:105px; }
+.intro-active .intro-mark { animation:mark-in .85s ease both; }
+.intro-name { margin:.25rem 0 0; font-size:1.37rem; font-weight:750; letter-spacing:-.02em; }
+@keyframes mark-in { from { opacity:0; transform:translateX(-18px); clip-path:inset(0 100% 0 0); } to { opacity:1; transform:translateX(0); clip-path:inset(0); } }
+@keyframes intro-exit { from { opacity:1;visibility:visible; } to { opacity:0;visibility:hidden; } }
+@media (max-width:760px) {
+  .nav { min-height:66px; }
+  .nav-links { background:#0a2432; border-color:#395565; }
+  .hero { padding:3.4rem 0 3.1rem; }
+  .hero-inner { grid-template-columns:1fr; gap:2.2rem; }
+  .hero h1 { font-size:clamp(3.3rem,11vw,5.7rem); }
+  .hero h1 span { display:inline; }
+  .hero-art { padding:1.25rem 1rem 2.25rem; }
+  .hero-photo-button { width:min(54%,220px); }
+  .hero-flow { inset:-15px -12px -5px;width:calc(100% + 24px);height:calc(100% + 20px); }
+  .impact-item { padding:1rem .8rem; }
+  .impact-label { font-size:.72rem; }
+  .impact-value { font-size:1.45rem; }
+}
+@media (max-width:560px) {
+  .nav { gap:1rem; }
+  .brand-mark { width:45px; }
+  .hero h1 { line-height:1; }
+  .hero .hero-copy { font-size:.91rem; }
+  .hero-contact-link { padding:.65rem .67rem; }
+  .hero-contact-links { gap:.45rem; }
+  .hero-art { min-height:0; }
+  .flow-caption { font-size:.61rem; }
+  .impact-grid { grid-template-columns:1fr; }
+  .impact-item,.impact-item:first-child { padding:.9rem 0; border:0; border-bottom:1px solid #42616f; display:grid;grid-template-columns: minmax(112px,.36fr) 1fr; gap:.7rem;align-items:center; }
+  .impact-item:last-child { border-bottom:0; }
+  .impact-value { margin:0; font-size:1.35rem; }
+  #projects .project-entry { grid-template-columns:1fr; row-gap:.15rem; }
+  #projects .project-entry .experience-date,#projects .project-entry .experience-heading,#projects .project-entry .experience-location,#projects .project-summary,#projects .experience-details,#projects .experience-tags { grid-column:1; grid-row:auto; }
+  #projects .project-entry .experience-location { margin:.15rem 0; }
+  .education-logo,.experience-logo,.experience-logo--alten,.experience-logo--formula { width:96px;max-height:40px;height:auto; }
+  .education-heading,.experience-heading { gap:.7rem; }
+  .education-heading h3,.experience-heading h3 { font-size:.98rem; }
+  .degree-banner h3 { font-size:1.05rem; }
+  .hero-photo-button { flex-basis:auto; width:min(55%,210px); margin:0; }
+  .previous-education .education-logo { width:96px;max-height:40px; height:auto; }
+}
+@media(prefers-reduced-motion:reduce) { .site-intro,.intro-active .site-intro { display:none!important; } }
+
 </style>
 </head>
 <body>
+  <div class="site-intro" aria-hidden="true"><canvas class="intro-mark flow-mark" width="230" height="105"></canvas><p class="intro-name">Felipe Becker</p></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top">Felipe Becker</a>
+      <a class="brand" href="#top"><canvas class="brand-mark flow-mark" width="55" height="32" aria-hidden="true"></canvas><span>Felipe Becker</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <div class="nav-links" id="nav-links">
         <a href="#now">Now</a>
@@ -406,12 +564,8 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap hero-inner">
-        <div class="hero-title-row">
-          <h1>I’m Felipe</h1>
-          <button class="hero-photo-button" type="button" aria-label="Enlarge portrait" aria-haspopup="dialog" aria-controls="portrait-dialog">
-            <img class="hero-photo" src="felipe-becker.jpg" alt="" fetchpriority="high">
-          </button>
-        </div>
+        <div class="hero-content">
+          <div class="hero-title-row"><h1>Felipe <span>Becker</span></h1></div>
         <p class="role">Mechanical Engineer — Numerical Simulation &amp; Mechanical Design</p>
         <p class="hero-copy">I’m a mechanical engineer with a double-degree background in Brazil and France. I enjoy understanding how things work and turning engineering challenges into practical solutions, especially in fluid and solid mechanics, numerical simulation—including CFD and FEA—and mechanical design. I’m now looking to bring that curiosity to a collaborative engineering team.</p>
         <div class="hero-contact-links" aria-label="Contact links">
@@ -428,6 +582,21 @@
             <span>Download CV</span>
           </a>
         </div>
+        </div>
+        <figure class="hero-art">
+          <canvas class="hero-flow" aria-hidden="true"></canvas>
+          <button class="hero-photo-button" type="button" aria-label="Enlarge portrait" aria-haspopup="dialog" aria-controls="portrait-dialog">
+            <img class="hero-photo" src="felipe-becker.jpg" alt="" fetchpriority="high">
+          </button>
+          <figcaption class="flow-caption">Illustrative potential flow · Joukowski airfoil</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="impact-strip" aria-label="Selected engineering results and publication">
+      <div class="wrap impact-grid">
+        <article class="impact-item"><p class="impact-value">−8.95%</p><p class="impact-label">SCx reduction between evaluated train-roof designs · ALTEN</p></article>
+        <article class="impact-item"><p class="impact-value">≤3 °C</p><p class="impact-label">Temperature discrepancy in pump thermal validation · NUEM</p></article>
+        <article class="impact-item"><p class="impact-value">IEEE</p><p class="impact-label"><a href="https://doi.org/10.1109/JSEN.2026.3687156" target="_blank" rel="noopener noreferrer">Co-authored research published in IEEE Sensors Journal</a> · 2026</p></article>
       </div>
     </section>
 
@@ -820,6 +989,66 @@
 
   <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Felipe Becker</span><span>Mechanical Engineer · Numerical Simulation &amp; Mechanical Design</span></div></footer>
   <script>
+
+    // Analytic, illustrative potential flow: uniform flow around an offset circle
+    // mapped with the Joukowski transform w = z + 1/z. No CFD results are implied.
+    function drawFlow(canvas, isMark) {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = rect.width, height = rect.height;
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+      const ctx = canvas.getContext("2d"); ctx.scale(dpr,dpr);
+      const radius = 1.12, offset = -.12;
+      const zoom = Math.min(width/(isMark?10:10.8),height/(isMark?4.6:5.6));
+      const cx=width*(isMark?.5:.25), cy=height*.5;
+      const map=(x,y)=>{
+        const zx=x+offset, d=zx*zx+y*y;
+        return [cx+zoom*(zx+zx/d),cy-zoom*(y-y/d)];
+      };
+      const streamlineY=(x,psi)=>{
+        let lo=Math.sqrt(Math.max(0,radius*radius-x*x)), hi=lo+Math.abs(psi)+3;
+        for(let i=0;i<32;i++){
+          const y=(lo+hi)/2;
+          const value=y*(1-radius*radius/(x*x+y*y));
+          if(value>Math.abs(psi)) hi=y; else lo=y;
+        }
+        return (lo+hi)/2*Math.sign(psi);
+      };
+      const levels=isMark?[.18,.54,1.0]:[.08,.18,.33,.54,.8,1.12,1.5,1.95,2.48,3.05];
+      ctx.lineCap="round"; ctx.lineJoin="round";
+      for(const sign of [-1,1]){
+        levels.forEach((level,index)=>{
+          const psi=level*sign;
+          ctx.beginPath();
+          for(let i=0;i<=150;i++){
+            const x=-7+14*i/150, y=streamlineY(x,psi);
+            const p=map(x,y);
+            if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p);
+          }
+          ctx.lineWidth=isMark?Math.max(.65,width/165):1.05;
+          ctx.strokeStyle=isMark?"rgba(114,211,222,.85)":(index<4?"rgba(132,220,232,.66)":"rgba(132,220,232,.30)");
+          ctx.stroke();
+        });
+      }
+      ctx.beginPath();
+      for(let i=0;i<=160;i++){
+        const theta=i*Math.PI*2/160,p=map(radius*Math.cos(theta),radius*Math.sin(theta));
+        if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p);
+      }
+      ctx.closePath();ctx.fillStyle="#0a2432";ctx.fill();
+      ctx.strokeStyle=isMark?"#f2fafb":"rgba(218,249,251,.8)"; ctx.lineWidth=isMark?Math.max(1,width/120):1.2;ctx.stroke();
+    }
+    const marks = document.querySelectorAll(".flow-mark");
+    const heroFlow = document.querySelector(".hero-flow");
+    const redrawFlow = () => {
+      marks.forEach(mark => drawFlow(mark,true));
+      if(heroFlow)drawFlow(heroFlow,false);
+    };
+    redrawFlow();
+    if("ResizeObserver" in window){ const observer=new ResizeObserver(redrawFlow); if(heroFlow)observer.observe(heroFlow); }
+    else window.addEventListener("resize",redrawFlow);
+
     const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
     menuButton.addEventListener("click", () => {
